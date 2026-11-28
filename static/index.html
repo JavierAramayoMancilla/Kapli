@@ -59,8 +59,36 @@
 
     <section id="lugares">
       <div class="lugares-header">
-        <button id="btnGuardarLugar" class="btn-principal" data-i18n="btn_guardar_lugar">📍 Guardar este lugar</button>
+        <button type="button" id="btnGuardarLugar" class="btn-principal" data-i18n="btn_guardar_lugar">📍 Guardar este lugar</button>
       </div>
+
+      <form id="formPunto" class="form-punto" style="display: none;" novalidate>
+        <div class="form-punto-header">
+          <h3 data-i18n="form_punto_titulo">Guardar este lugar</h3>
+          <span class="precision-badge" id="precisionInfo">±0 m</span>
+        </div>
+        <div class="campo">
+          <label for="puntoNombre" data-i18n="form_nombre_label">Nombre del lugar</label>
+          <input type="text" id="puntoNombre" placeholder="Ej. Mi Hotel, Peña La Cacharpaya..." data-i18n-ph="form_nombre_ph" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="puntoTipo" data-i18n="form_tipo_label">Tipo de lugar</label>
+          <select id="puntoTipo">
+            <option value="hospedaje" data-i18n="form_tipo_hospedaje">🏨 Hospedaje</option>
+            <option value="turistico" data-i18n="form_tipo_turistico">🏞️ Turístico</option>
+            <option value="otro" data-i18n="form_tipo_otro">📌 Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="puntoNota" data-i18n="form_nota_label">Nota o referencia</label>
+          <input type="text" id="puntoNota" placeholder="Ej. Portón verde, frente a la plaza..." data-i18n-ph="form_nota_ph" autocomplete="off">
+        </div>
+        <div class="form-acciones">
+          <button type="submit" id="btnGuardarPuntoSubmit" class="btn-guardar" data-i18n="btn_guardar">Guardar</button>
+          <button type="button" id="btnCancelarPunto" class="btn-cancelar" data-i18n="btn_cancelar">Cancelar</button>
+        </div>
+      </form>
+
       <div id="map" class="map-container" aria-label="Mapa de Mis lugares"></div>
       <div id="listaPuntos" class="lista-puntos"></div>
     </section>

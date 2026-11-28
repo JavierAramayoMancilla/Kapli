@@ -479,6 +479,116 @@ body.listening .capy {
   transform: translateY(-1px);
 }
 
+/* Formulario Guardar Punto */
+.form-punto {
+  background: var(--cream);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 18px rgba(90, 58, 32, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-punto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.form-punto-header h3 {
+  font-family: var(--font-serif);
+  color: var(--wine);
+  font-size: 1.15rem;
+}
+
+.precision-badge {
+  background: #faecd7;
+  color: #925828;
+  border: 1px dashed #deb07c;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.form-punto .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-punto label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form-punto input,
+.form-punto select {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fffaf2;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-punto input:focus,
+.form-punto select:focus {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(125, 26, 42, 0.15);
+}
+
+.form-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-guardar {
+  flex: 1;
+  background: var(--wine);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.btn-guardar:hover {
+  background: var(--terra);
+  transform: translateY(-1px);
+}
+
+.btn-cancelar {
+  background: var(--cream);
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-cancelar:hover {
+  background: #f0e2cf;
+  color: var(--ink);
+}
+
 #map {
   width: 100%;
   height: 280px;
@@ -492,6 +602,101 @@ body.listening .capy {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* Tarjeta Punto */
+.punto-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.punto-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.punto-titulo {
+  font-family: var(--font-serif);
+  color: var(--wine);
+  font-size: 1.1rem;
+}
+
+.punto-precision {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #925828;
+  background: #faecd7;
+  border: 1px dashed #deb07c;
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.punto-tipo-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--terra);
+  margin-bottom: 6px;
+}
+
+.btn-borrar-punto {
+  background: none;
+  border: 1.5px solid var(--border);
+  color: #a63636;
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-borrar-punto:hover {
+  background: #fee7e7;
+  border-color: #a63636;
+}
+
+.puntos-vacio {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  padding: 24px 12px;
+  background: rgba(255, 250, 242, 0.6);
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+}
+
+/* Popups Leaflet */
+.popup-punto {
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.popup-punto strong {
+  color: var(--wine);
+  font-size: 0.95rem;
+}
+
+.popup-tipo {
+  color: var(--muted);
+}
+
+.popup-nota {
+  margin: 4px 0 6px;
+}
+
+.popup-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--wine);
+  font-weight: 800;
+  text-decoration: underline;
 }
 
 /* Tarjetas reutilizables */

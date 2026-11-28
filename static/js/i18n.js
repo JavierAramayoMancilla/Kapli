@@ -28,7 +28,29 @@ const TR = {
     precio_desde: "desde Bs.",
     precio_por_confirmar: "precio por confirmar",
     ubicacion_aprox: "ubicación aproximada",
-    como_llegar: "Cómo llegar"
+    como_llegar: "Cómo llegar",
+    error_gps_soporte: "Tu navegador o dispositivo no soporta geolocalización GPS.",
+    error_gps_permiso: "No pudimos acceder a tu ubicación. Por favor permite el acceso al GPS en los permisos de tu navegador.",
+    error_gps_posicion: "No se pudo obtener la señal de GPS. Intenta salir al aire libre o a la puerta.",
+    gps_obteniendo: "Obteniendo ubicación GPS…",
+    confirm_precision_baja: "Precisión baja (±{acc} m). Para mayor exactitud, te aconsejamos guardar en la puerta o al aire libre. ¿Deseas guardar de todos modos?",
+    form_punto_titulo: "Guardar este lugar",
+    form_nombre_label: "Nombre del lugar",
+    form_nombre_ph: "Ej. Mi Hotel, Peña La Cacharpaya...",
+    form_tipo_label: "Tipo de lugar",
+    form_tipo_hospedaje: "🏨 Hospedaje",
+    form_tipo_turistico: "🏞️ Turístico",
+    form_tipo_otro: "📌 Otro",
+    form_nota_label: "Nota o referencia",
+    form_nota_ph: "Ej. Portón verde, frente a la plaza...",
+    btn_guardar: "Guardar",
+    btn_cancelar: "Cancelar",
+    llevarme_ahi: "Llevarme ahí",
+    btn_borrar: "Borrar",
+    confirm_borrar_punto: "¿Deseas eliminar este lugar de tu lista?",
+    puntos_vacio: "Aún no guardaste lugares. ¡Toca «Guardar este lugar» para registrar tu hospedaje o sitios favoritos!",
+    mi_lugar_defecto: "Mi lugar",
+    precision_aprox: "Precisión"
   },
   en: {
     badge_turismo: "🍇 Tourist guide · Tarija, Bolivia",
@@ -57,7 +79,29 @@ const TR = {
     precio_desde: "from Bs.",
     precio_por_confirmar: "price to be confirmed",
     ubicacion_aprox: "approximate location",
-    como_llegar: "Directions"
+    como_llegar: "Directions",
+    error_gps_soporte: "Your browser or device does not support GPS geolocation.",
+    error_gps_permiso: "Could not access your location. Please allow GPS access in your browser permissions.",
+    error_gps_posicion: "Could not acquire a GPS signal. Try moving outdoors or near the entrance.",
+    gps_obteniendo: "Getting GPS location…",
+    confirm_precision_baja: "Low accuracy (±{acc} m). For better accuracy, we recommend saving at the entrance or outdoors. Do you want to save anyway?",
+    form_punto_titulo: "Save this place",
+    form_nombre_label: "Place name",
+    form_nombre_ph: "E.g. My Hotel, La Cacharpaya...",
+    form_tipo_label: "Place type",
+    form_tipo_hospedaje: "🏨 Lodging",
+    form_tipo_turistico: "🏞️ Tourist spot",
+    form_tipo_otro: "📌 Other",
+    form_nota_label: "Note or reference",
+    form_nota_ph: "E.g. Green gate, across the plaza...",
+    btn_guardar: "Save",
+    btn_cancelar: "Cancel",
+    llevarme_ahi: "Take me there",
+    btn_borrar: "Delete",
+    confirm_borrar_punto: "Do you want to delete this place from your list?",
+    puntos_vacio: "No saved places yet. Tap “Save this place” to save your lodging or favorite spots!",
+    mi_lugar_defecto: "My place",
+    precision_aprox: "Accuracy"
   }
 };
 
@@ -100,6 +144,9 @@ function setIdioma(nuevo) {
     detenerVoz();
   }
   aplicarIdioma();
+  if (typeof renderPuntos === "function") {
+    renderPuntos();
+  }
 }
 
 function iniciarI18n() {
