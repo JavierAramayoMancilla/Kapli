@@ -1,7 +1,7 @@
 # Código
-- Código y nombres técnicos en inglés o como el README (variables en español ya definidas: `idioma`, `DATOS`, `tarjeta`...). Mantener los nombres del README.
-- Textos al usuario siempre ES/EN con `tr()` o `data-i18n`.
+- Mantener los nombres del README (`idioma`, `DATOS`, `tarjeta`, `enlaceRuta`...).
+- Textos al usuario siempre ES/EN.
 - Nunca exponer API keys; `.env` fuera de Git.
-- Errores: el usuario nunca ve un traceback; mensajes amables.
+- El usuario nunca ve un traceback.
 - Cambios puntuales; no reescribir archivos completos.
 - Colores solo con variables CSS.

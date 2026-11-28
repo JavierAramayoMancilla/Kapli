@@ -1,6 +1,6 @@
 ---
 name: iniciar-sesion
-description: Úsala al comenzar una sesión o cuando el usuario escriba /iniciar-sesion: lee AGENTS.md, docs/PROJECT_STATE.md y la fase actual de docs/PLAN.md y propone la siguiente tarea de Kapli.
+description: Úsala al comenzar una sesión o con /iniciar-sesion: lee AGENTS.md, docs/PROJECT_STATE.md y la fase actual de docs/PLAN.md y propone la siguiente tarea.
 ---
 # Skill: iniciar-sesion
 

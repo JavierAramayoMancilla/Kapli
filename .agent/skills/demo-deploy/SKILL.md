@@ -4,14 +4,14 @@ description: Úsala en la fase final: despliegue en Render o local + ngrok, prue
 ---
 # Skill: demo-deploy
 
-## Leer del README
-Secciones «Despliegue», «Checklist de pruebas» y «Problemas comunes».
+## Leer
+Del README: «Despliegue», «Checklist de pruebas» y «Problemas comunes».
 
 ## Reglas
-- Opción segura para la demo: local + `ngrok http 5000` (HTTPS necesario para ubicación y micrófono).
-- Render: build `pip install -r requirements.txt`, start `gunicorn app:app`, variables `GEMINI_API_KEY` y `GEMINI_MODEL`. Abrirlo minutos antes (el plan gratis duerme).
-- Plan B: app local corriendo + video grabado.
-- Guion del pitch en `docs/PITCH.md`: contar la historia «turista perdido → Mis puntos → vuelve a su hospedaje».
+- Opción segura para la demo: local + `ngrok http 5000` (HTTPS para GPS y micrófono).
+- Render: build `pip install -r requirements.txt`, start `gunicorn app:app`, variables `GEMINI_API_KEY` y `GEMINI_MODEL`. Abrirlo minutos antes.
+- Plan B: app local + video grabado.
+- Pitch: «turista perdido → guarda su hospedaje en Mis lugares → conversa con Kapli → vuelve».
 
 ## Checklist
 - [ ] `docs/CHECKLIST.md` completo en celular

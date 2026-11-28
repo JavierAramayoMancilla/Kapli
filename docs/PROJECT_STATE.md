@@ -1,18 +1,16 @@
 # Estado del proyecto
-Última actualización: 2026-11-28
-Fase actual: 1 — Datos (en paralelo con Fase 2 — Backend)
+Última actualización:
+Fase actual: 0 — Base (rehacer con alcance de 2 vistas)
 
 ## Hecho
-- Estructura de carpetas y skills
-- Fase 0: Esqueleto mínimo Flask (`app.py`), `static/index.html` con header, 9 pestañas y scripts en orden, `static/style.css` base mobile-first con variables CSS, y tests iniciales en verde.
+- Estructura, .env y Gemini funcionando
+- Alcance reducido a Chat + Mis lugares (docs/ALCANCE.md)
 
 ## En curso
 
 ## Bloqueos / dudas
-- Definir TASA_USD, modelo de Gemini y cuotas (Google AI Studio)
-
-## Decisiones recientes
-Ver docs/DECISIONS.md
+- Definir TASA_USD
+- Imágenes de Kapli en static/img/
 
 ## Próximo paso exacto
-Fase 1: Cargar datos reales mínimos en `tarija.json` y validar con `tests/test_data.py` (Skill: `datos-tarija`).
+Fase 0 con el prompt nuevo

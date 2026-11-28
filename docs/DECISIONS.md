@@ -1,7 +1,9 @@
 # Decisiones
-- Gemini devuelve IDs; Flask completa datos reales (la IA no inventa coordenadas/precios).
-- Voz de salida con speechSynthesis (sin /tts ni Gemini TTS).
-- Clima: fetch directo a Open-Meteo desde el navegador (sin endpoint propio).
-- Favoritos, puntos, idioma y tema en localStorage (sin base de datos ni cuentas).
-- Backend en un solo app.py; frontend en varios .js clásicos por área para evitar conflictos de Git.
-- Tests agrupados por área (test_api, test_data); frontend se prueba con docs/CHECKLIST.md.
+- Alcance reducido: Chat + Mis lugares. Lo demás vía chat o ignorado.
+- Gemini devuelve IDs; Flask completa datos reales.
+- Voz de salida con speechSynthesis.
+- Puntos del usuario en localStorage.
+- Sin /api/itinerario: los itinerarios los resuelve el chat.
+- Mapa solo en Mis lugares.
+- Backend en un solo app.py; frontend en 6 .js clásicos.
+- Tests agrupados por área; frontend se prueba con docs/CHECKLIST.md.
