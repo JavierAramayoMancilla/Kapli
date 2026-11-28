@@ -191,3 +191,57 @@ def test_chat_capacidad_itinerario(client, monkeypatch):
     assert any(it["coleccion"] == "comidas" for it in data_en["items"])
 
 
+def test_chat_capacidad_emergencia(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "¡Tranquilo, che! Aquí tienes los números de emergencia en Tarija:\n"
+                "• Policía: 110\n"
+                "• Bomberos: 119\n"
+                "• Ambulancia: 118\n"
+                "• Emergencias: 911"
+            ),
+            "ids": [],
+        },
+    )
+    # En español
+    res = client.post(
+        "/api/chat",
+        json={"texto": "¿Cuáles son los números de emergencia?", "idioma": "es"},
+    )
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["items"] == []
+    for num in ("110", "119", "118", "911"):
+        assert num in data["texto"]
+
+    # En inglés
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "Emergency numbers in Tarija:\n"
+                "• Police: 110\n"
+                "• Fire department: 119\n"
+                "• Ambulance: 118\n"
+                "• Emergencies: 911"
+            ),
+            "ids": [],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "What are the emergency numbers?", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert data_en["items"] == []
+    assert "110" in data_en["texto"]
+    assert "119" in data_en["texto"]
+    assert "118" in data_en["texto"]
+
+
+

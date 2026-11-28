@@ -49,6 +49,20 @@ const PREGUNTAS_SUGERIDAS = [
     prompt_en: "Plan a 2-day itinerary by hours with stops and recommended meals"
   },
   {
+    key: "chip_emergencia",
+    es: "🚨 Números de emergencia",
+    en: "🚨 Emergency numbers",
+    prompt_es: "¿Cuáles son los números de emergencia y auxilio en Tarija?",
+    prompt_en: "What are the emergency numbers in Tarija?"
+  },
+  {
+    key: "chip_emergencia_medica",
+    es: "🏥 Auxilio médico / Ambulancia",
+    en: "🏥 Medical help / Ambulance",
+    prompt_es: "Necesito el número de ambulancia y auxilio médico en Tarija",
+    prompt_en: "I need the ambulance and medical emergency number in Tarija"
+  },
+  {
     key: "chip_lugares",
     es: "🏛️ Lugares para visitar",
     en: "🏛️ Places to visit",
