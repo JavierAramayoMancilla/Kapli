@@ -12,6 +12,71 @@ let timerBoca = null;
 let bocaAbierta = false;
 let frasesEnCola = 0;
 
+const PREGUNTAS_SUGERIDAS = [
+  {
+    key: "chip_presupuesto_2d",
+    es: "💰 Presupuesto para 2 días",
+    en: "💰 Budget for 2 days",
+    prompt_es: "¿Cuánto presupuesto aproximado necesito para 2 días en Tarija en Bs. y USD?",
+    prompt_en: "What approximate budget do I need for 2 days in Tarija in Bs. and USD?"
+  },
+  {
+    key: "chip_presupuesto_dia",
+    es: "💵 Costo diario aproximado",
+    en: "💵 Approximate daily cost",
+    prompt_es: "¿Cuál es el costo aproximado por día para visitar Tarija?",
+    prompt_en: "What is the approximate daily cost to visit Tarija?"
+  },
+  {
+    key: "chip_comer",
+    es: "🍲 ¿Dónde comer algo típico?",
+    en: "🍲 Where to eat typical food?",
+    prompt_es: "¿Dónde puedo comer algo típico?",
+    prompt_en: "Where can I eat typical food?"
+  },
+  {
+    key: "chip_plan",
+    es: "📅 Plan de 1 día",
+    en: "📅 1-day plan",
+    prompt_es: "Plan de 1 día",
+    prompt_en: "1-day plan"
+  },
+  {
+    key: "chip_lugares",
+    es: "🏛️ Lugares para visitar",
+    en: "🏛️ Places to visit",
+    prompt_es: "¿Qué lugares puedo visitar?",
+    prompt_en: "What places can I visit?"
+  },
+  {
+    key: "chip_hospedajes",
+    es: "🏨 Hospedajes económicos",
+    en: "🏨 Budget stays",
+    prompt_es: "Hospedajes económicos",
+    prompt_en: "Budget accommodations"
+  }
+];
+
+function renderChipsSugeridos() {
+  const contenedor = document.getElementById("chips");
+  if (!contenedor) return;
+  const lang = window.idioma || "es";
+  contenedor.innerHTML = PREGUNTAS_SUGERIDAS.map((p) => {
+    const texto = lang === "en" ? p.en : p.es;
+    return `<button type="button" class="chip" data-key="${p.key}">${texto}</button>`;
+  }).join("");
+
+  contenedor.querySelectorAll(".chip").forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+      const p = PREGUNTAS_SUGERIDAS[index];
+      const lang = window.idioma || "es";
+      const prompt = lang === "en" ? p.prompt_en : p.prompt_es;
+      enviar(prompt);
+    });
+  });
+}
+window.renderChipsSugeridos = renderChipsSugeridos;
+
 function setStatus(estado) {
   const statusEl = document.getElementById("status");
   if (!statusEl) return;
@@ -305,14 +370,7 @@ function iniciarChat() {
     });
   }
 
-  document.querySelectorAll(".spots .chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const i18nKey = chip.getAttribute("data-i18n");
-      const promptKey = "prompt_" + i18nKey;
-      const texto = t(promptKey) || chip.textContent.replace(/^[^\w¿?]+/, "").trim();
-      enviar(texto);
-    });
-  });
+  renderChipsSugeridos();
 
   if ("speechSynthesis" in window) {
     window.speechSynthesis.onvoiceschanged = () => {

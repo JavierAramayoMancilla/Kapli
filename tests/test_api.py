@@ -87,3 +87,52 @@ def test_chat_respuesta_exitosa(client):
     assert data["texto"] == "¡Hola, che! Te recomiendo estos lugares."
     assert len(data["items"]) == 1
     assert data["items"][0]["id"] == "lug_01"
+
+
+def test_chat_capacidad_presupuesto(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "Para 2 días en Tarija calculo ~Bs. 450 (~$64.66 USD) por persona. "
+                "Son costos aproximados considerando hospedaje y comidas tradicionales."
+            ),
+            "ids": ["hos_01", "com_01"],
+        },
+    )
+    # En español
+    res_es = client.post(
+        "/api/chat",
+        json={"texto": "¿Cuánto presupuesto necesito para 2 días?", "idioma": "es"},
+    )
+    assert res_es.status_code == 200
+    data_es = res_es.get_json()
+    assert "Bs." in data_es["texto"]
+    assert "USD" in data_es["texto"]
+    assert "costos aproximados" in data_es["texto"].lower()
+    assert len(data_es["items"]) == 2
+    assert data_es["items"][0]["id"] == "hos_01"
+    assert "precio_desde_bs" in data_es["items"][0]
+
+    # En inglés
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "For 2 days in Tarija, expected budget is ~Bs. 450 (~$64.66 USD). "
+                "These are approximate costs based on registered rates."
+            ),
+            "ids": ["hos_01"],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "What is the budget for 2 days?", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert "approximate costs" in data_en["texto"].lower()
+    assert "USD" in data_en["texto"]
+

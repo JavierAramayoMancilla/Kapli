@@ -151,6 +151,9 @@ function setIdioma(nuevo) {
   if (typeof renderPuntos === "function") {
     renderPuntos();
   }
+  if (typeof renderChipsSugeridos === "function") {
+    renderChipsSugeridos();
+  }
 }
 
 function iniciarI18n() {
