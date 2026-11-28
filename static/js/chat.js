@@ -35,11 +35,18 @@ const PREGUNTAS_SUGERIDAS = [
     prompt_en: "Where can I eat typical food?"
   },
   {
-    key: "chip_plan",
-    es: "📅 Plan de 1 día",
-    en: "📅 1-day plan",
-    prompt_es: "Plan de 1 día",
-    prompt_en: "1-day plan"
+    key: "chip_itinerario_1d",
+    es: "📅 Itinerario de 1 día (con paradas y comida)",
+    en: "📅 1-day itinerary (with stops and food)",
+    prompt_es: "Recomiéndame un itinerario de 1 día organizado por horas con 3 a 5 paradas y al menos una comida típica",
+    prompt_en: "Recommend a 1-day itinerary organized by hours with 3 to 5 stops and at least one typical food"
+  },
+  {
+    key: "chip_itinerario_fin_semana",
+    es: "🗓️ Itinerario fin de semana",
+    en: "🗓️ Weekend itinerary",
+    prompt_es: "Arma un itinerario de 2 días por horas con paradas y comidas recomendadas",
+    prompt_en: "Plan a 2-day itinerary by hours with stops and recommended meals"
   },
   {
     key: "chip_lugares",

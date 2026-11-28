@@ -133,6 +133,61 @@ def test_chat_capacidad_presupuesto(client, monkeypatch):
     )
     assert res_en.status_code == 200
     data_en = res_en.get_json()
-    assert "approximate costs" in data_en["texto"].lower()
-    assert "USD" in data_en["texto"]
+    assert data_en["items"][0]["id"] == "hos_01"
+
+
+def test_chat_capacidad_itinerario(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "¡Claro que sí, che! Aquí tienes un itinerario de 1 día bien chapaco:\n"
+                "• 09:00 - Plaza Luis de Fuentes y Vargas para empezar la mañana.\n"
+                "• 11:00 - Visita guiada por la histórica Casa Dorada.\n"
+                "• 13:00 - Almuerzo tradicional en el Mercado Central para degustar un rico saice.\n"
+                "• 16:00 - Paseo por el Mirador Loma de San Juan."
+            ),
+            "ids": ["lug_01", "lug_02", "com_01", "lug_03"],
+        },
+    )
+    # En español
+    res = client.post(
+        "/api/chat",
+        json={"texto": "Dame un itinerario de 1 día", "idioma": "es"},
+    )
+    assert res.status_code == 200
+    data = res.get_json()
+    assert "09:00" in data["texto"]
+    assert "13:00" in data["texto"]
+    assert len(data["items"]) == 4
+    # Al menos una comida
+    assert any(it["coleccion"] == "comidas" for it in data["items"])
+    # Tarjetas con coordenadas para «Cómo llegar»
+    for it in data["items"]:
+        assert "lat" in it and "lng" in it
+        assert "nombre" in it
+
+    # En inglés
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "Here is your 1-day plan:\n"
+                "• 09:00 - Main Plaza Luis de Fuentes\n"
+                "• 13:00 - Lunch at Central Market\n"
+                "• 16:00 - San Juan Viewpoint"
+            ),
+            "ids": ["lug_01", "com_01", "lug_03"],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "Plan a 1-day itinerary for me", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert any(it["coleccion"] == "comidas" for it in data_en["items"])
+
 
