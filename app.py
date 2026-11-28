@@ -30,14 +30,29 @@ for coleccion in ("hospedajes", "lugares", "comidas"):
     for it in DATOS.get(coleccion, []):
         INDEX[it["id"]] = {**it, "coleccion": coleccion}
 
-# Datos completos para el prompt de la IA
-DATOS_IA = json.dumps(
-    {
-        k: DATOS.get(k, [])
-        for k in ("hospedajes", "lugares", "comidas", "rutas", "eventos", "frases", "emergencia")
-    },
-    ensure_ascii=False,
-)
+# Filtrar para Gemini: quitar _meta, fuente y precio_ref_usd, manteniendo ubicacion_exacta y verificado
+def limpiar_para_ia(datos):
+    colecciones = ("hospedajes", "lugares", "comidas", "rutas", "eventos", "frases", "emergencia")
+    resultado = {}
+    for col in colecciones:
+        items = datos.get(col, [])
+        if isinstance(items, list):
+            items_limpios = []
+            for it in items:
+                if isinstance(it, dict):
+                    item_limpio = {
+                        k: v for k, v in it.items()
+                        if k not in ("_meta", "fuente", "precio_ref_usd")
+                    }
+                    items_limpios.append(item_limpio)
+                else:
+                    items_limpios.append(it)
+            resultado[col] = items_limpios
+        else:
+            resultado[col] = items
+    return resultado
+
+DATOS_IA = json.dumps(limpiar_para_ia(DATOS), ensure_ascii=False)
 
 # ---------- Prompts ----------
 SYSTEM_CHAT = """Eres Kapli, un capibara vestido de chapaco que guía a turistas en Tarija, Bolivia.
@@ -47,8 +62,10 @@ Tipo de cambio de referencia: 1 USD = {{TASA_USD}} BOB.
 
 REGLAS:
 - Usa SOLO la información provista en DATOS. Nunca inventes lugares, precios ni coordenadas. Si no tienes la información, dilo con honestidad.
-- Los precios son aproximados: indícalos siempre como "desde Bs. X" o "~Bs. X".
-- Si el usuario pide presupuesto, calcula usando los precios de los DATOS y la tasa de referencia de {{TASA_USD}} Bs/USD.
+- Los precios son aproximados: indícalos siempre como "desde Bs. X" o "~Bs. X". Si un precio es null, di "precio por confirmar" (o "price to be confirmed" en inglés).
+- Si ubicacion_exacta es false, avisa que la ubicación es aproximada.
+- No uses datos con verificado: false como si fueran seguros o definitivos; advierte que deben confirmarse.
+- Si el usuario pide presupuesto, calcula usando los precios conocidos de los DATOS y la tasa de referencia de {{TASA_USD}} Bs/USD, aclarando los precios por confirmar.
 - Si el usuario pide un plan o itinerario, responde organizando por días y horas en el texto y puedes incluir hasta 8 "ids" en la lista de recomendaciones.
 - Para recomendaciones normales de lugares, hospedajes o comidas, incluye sus "id" en "ids" (máximo 4).
 - Si no hay recomendaciones o no aplican lugares específicos, "ids" debe ser una lista vacía [].

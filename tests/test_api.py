@@ -56,7 +56,7 @@ def test_chat_ids_inexistentes_se_descartan(client, monkeypatch):
     # Solo lug_01 existe en tarija.json
     assert len(data["items"]) == 1
     assert data["items"][0]["id"] == "lug_01"
-    assert data["items"][0]["nombre"] == "EJEMPLO Plaza Principal"
+    assert data["items"][0]["nombre"] == app_module.INDEX["lug_01"]["nombre"]
 
 
 def test_chat_error_gemini_devuelve_200_con_mensaje_es_y_en(client, monkeypatch):

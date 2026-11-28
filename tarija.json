@@ -1,46 +1,980 @@
 {
-  "centro": { "lat": -21.5355, "lng": -64.7296 },
-  "rutas": [],
+  "_meta": {
+    "version": "1.0",
+    "fecha_datos": "2026-11-28",
+    "nota": "Datos recopilados de fuentes públicas. verificado=false significa que debe confirmarse antes de la demo. ubicacion_exacta=false significa que lat/lng son aproximadas: corregirlas con clic largo en Google Maps. Precios en Bs; null = por confirmar. Todos los textos visibles son bilingües (es/en). Los nombres propios (hoteles, bodegas) se mantienen; usa nombre_en cuando exista."
+  },
+  "centro": {
+    "lat": -21.53392,
+    "lng": -64.734262
+  },
+  "rutas": [
+    {
+      "id": "vino",
+      "icono": "🍇",
+      "nombre": {
+        "es": "Ruta del vino y singani",
+        "en": "Wine and singani route"
+      }
+    },
+    {
+      "id": "gastronomica",
+      "icono": "🍲",
+      "nombre": {
+        "es": "Ruta gastronómica",
+        "en": "Food route"
+      }
+    },
+    {
+      "id": "historica",
+      "icono": "🏛️",
+      "nombre": {
+        "es": "Ruta histórica",
+        "en": "Historic route"
+      }
+    },
+    {
+      "id": "naturaleza",
+      "icono": "🌄",
+      "nombre": {
+        "es": "Naturaleza y miradores",
+        "en": "Nature and viewpoints"
+      }
+    }
+  ],
   "hospedajes": [
     {
       "id": "hos_01",
-      "nombre": "EJEMPLO Hospedaje Central",
+      "nombre": "Hotel Mitru",
       "tipo": "hotel",
-      "precio_desde_bs": 150,
-      "zona": "Centro",
-      "lat": -21.5355,
-      "lng": -64.7296,
-      "descripcion": { "es": "Hospedaje de ejemplo para pruebas", "en": "Example lodging for testing" },
-      "contacto": ""
+      "precio_desde_bs": 345,
+      "precio_ref_usd": 49.5,
+      "zona": {
+        "es": "Por confirmar",
+        "en": "To be confirmed"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Hotel muy bien valorado por sus huéspedes, con patio central y excelente desayuno.",
+        "en": "Highly rated hotel with a central courtyard and an excellent breakfast."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96, fecha de consulta no registrada)",
+      "verificado": false
+    },
+    {
+      "id": "hos_02",
+      "nombre": "Hotel Innova",
+      "tipo": "hotel",
+      "precio_desde_bs": 470,
+      "precio_ref_usd": 67.5,
+      "zona": {
+        "es": "Por confirmar",
+        "en": "To be confirmed"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Hotel con muy buena puntuación de ubicación entre los huéspedes.",
+        "en": "Hotel with a very high location score among guests."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96, fecha de consulta no registrada)",
+      "verificado": false
+    },
+    {
+      "id": "hos_03",
+      "nombre": "La Pasarela",
+      "tipo": "hotel",
+      "precio_desde_bs": 590,
+      "precio_ref_usd": 85,
+      "zona": {
+        "es": "Por confirmar",
+        "en": "To be confirmed"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Alojamiento de categoría media-alta con buenas valoraciones.",
+        "en": "Upper mid-range accommodation with good reviews."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96, fecha de consulta no registrada)",
+      "verificado": false
+    },
+    {
+      "id": "hos_04",
+      "nombre": "Hotel Los Parrales",
+      "tipo": "hotel",
+      "precio_desde_bs": 1080,
+      "precio_ref_usd": 155,
+      "zona": {
+        "es": "Por confirmar",
+        "en": "To be confirmed"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Opción de gama alta, la más cara de esta lista.",
+        "en": "High-end option, the most expensive on this list."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96, fecha de consulta no registrada)",
+      "verificado": false
+    },
+    {
+      "id": "hos_05",
+      "nombre": "Hostel Cultural Pata y Perro",
+      "tipo": "hostal",
+      "precio_desde_bs": 155,
+      "precio_ref_usd": 22,
+      "zona": {
+        "es": "Centro",
+        "en": "Downtown"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Hostel cultural en el corazón de Tarija, con actividades como los «viernes de Pachi» el primer viernes de cada mes.",
+        "en": "Cultural hostel in the heart of Tarija, hosting activities such as the monthly «Pachi Fridays» on the first Friday of each month."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96) y El País (2025)",
+      "verificado": false
+    },
+    {
+      "id": "hos_06",
+      "nombre": "Hotel Victoria Plaza",
+      "tipo": "hotel",
+      "precio_desde_bs": 125,
+      "precio_ref_usd": 18,
+      "zona": {
+        "es": "Por confirmar",
+        "en": "To be confirmed"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Opción económica con valoración correcta.",
+        "en": "Budget option with decent reviews."
+      },
+      "contacto": "",
+      "fuente": "Booking.com (precio en USD convertido a Bs con 6.96, fecha de consulta no registrada)",
+      "verificado": false
+    },
+    {
+      "id": "hos_07",
+      "nombre": "Hostal Miraflores",
+      "tipo": "hostal",
+      "precio_desde_bs": 130,
+      "precio_ref_usd": null,
+      "zona": {
+        "es": "Centro",
+        "en": "Downtown"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "En calle Sucre N-920, cerca de la plaza y del Mercado Central. Habitación doble con baño privado y TV; desayuno incluido.",
+        "en": "On Sucre N-920, close to the main square and the Central Market. Double room with private bathroom and TV; breakfast included."
+      },
+      "contacto": "",
+      "fuente": "Wikivoyage (precio antiguo, de fecha desconocida: confirmar)",
+      "verificado": false
+    },
+    {
+      "id": "hos_08",
+      "nombre": "Hostal Granny",
+      "tipo": "hostal",
+      "precio_desde_bs": null,
+      "precio_ref_usd": null,
+      "zona": {
+        "es": "Centro",
+        "en": "Downtown"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Opción económica en el centro, con trato familiar y habitaciones impecables.",
+        "en": "Budget option downtown with family-style service and spotless rooms."
+      },
+      "contacto": "",
+      "fuente": "Guía AVYGEO",
+      "verificado": false
+    },
+    {
+      "id": "hos_09",
+      "nombre": "Hotel Vendimia",
+      "tipo": "hotel",
+      "precio_desde_bs": null,
+      "precio_ref_usd": null,
+      "zona": {
+        "es": "Valle de la Concepción",
+        "en": "Concepción Valley"
+      },
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Alojamiento en pleno valle, entre viñedos. Ideal para vivir la ruta del vino.",
+        "en": "Lodging in the middle of the valley, surrounded by vineyards. Ideal for the wine route."
+      },
+      "contacto": "",
+      "fuente": "Guía AVYGEO",
+      "verificado": false
+    },
+    {
+      "id": "hos_10",
+      "nombre": "Hotel Gran Londres",
+      "tipo": "hostal",
+      "precio_desde_bs": null,
+      "precio_ref_usd": null,
+      "zona": {
+        "es": "Centro",
+        "en": "Downtown"
+      },
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Hostal económico en calle Bolívar, muy limpio, personal amable y desayuno sencillo incluido.",
+        "en": "Budget hostel on Bolívar street, very clean, friendly staff and a simple breakfast included."
+      },
+      "contacto": "",
+      "fuente": "Wikivoyage (precio no confirmado)",
+      "verificado": false
     }
   ],
   "lugares": [
     {
       "id": "lug_01",
-      "nombre": "EJEMPLO Plaza Principal",
+      "nombre": "Plaza Luis de Fuentes y Vargas",
+      "nombre_en": "Luis de Fuentes y Vargas Square",
       "categoria": "historico",
-      "rutas": [],
+      "rutas": [
+        "historica"
+      ],
       "precio_entrada_bs": 0,
-      "horario": "24 h",
-      "lat": -21.5355,
-      "lng": -64.7296,
-      "descripcion": { "es": "Plaza de ejemplo para pruebas", "en": "Example square for testing" }
+      "horario": null,
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": true,
+      "descripcion": {
+        "es": "El corazón de Tarija: plaza con palmeras y jardines rodeada de cafés y edificios históricos. Honra al fundador de la ciudad (1574).",
+        "en": "The heart of Tarija: a square with palm trees and gardens surrounded by cafés and historic buildings. It honors the city's founder (1574)."
+      },
+      "fuente": "Wikivoyage (coordenadas), AVYGEO",
+      "verificado": true
+    },
+    {
+      "id": "lug_02",
+      "nombre": "Casa Dorada",
+      "nombre_en": "Casa Dorada (Golden House)",
+      "categoria": "museo",
+      "rutas": [
+        "historica"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.53256,
+      "lng": -64.734125,
+      "ubicacion_exacta": true,
+      "descripcion": {
+        "es": "Edificio patrimonial del siglo XIX en calle Ingavi 0370, con museo histórico y Casa de la Cultura. Aparece en el billete de 20 Bs.",
+        "en": "19th-century heritage building at Ingavi 0370, with a history museum and cultural center. It appears on the 20 Bs banknote."
+      },
+      "contacto": "+591 4 6634201",
+      "fuente": "Wikivoyage (coordenadas y teléfono), AVYGEO, Civitatis",
+      "verificado": false
+    },
+    {
+      "id": "lug_03",
+      "nombre": "Iglesia de San Roque",
+      "nombre_en": "San Roque Church",
+      "categoria": "religioso",
+      "rutas": [
+        "historica"
+      ],
+      "precio_entrada_bs": 0,
+      "horario": null,
+      "lat": -21.52946,
+      "lng": -64.733136,
+      "ubicacion_exacta": true,
+      "descripcion": {
+        "es": "Iglesia blanca de 1887 dedicada al patrono de Tarija, en calle General Trigo. Se ilumina de noche.",
+        "en": "White church from 1887 dedicated to Tarija's patron saint, on General Trigo street. It is lit up at night."
+      },
+      "fuente": "Wikivoyage (coordenadas), Lonely Planet",
+      "verificado": true
+    },
+    {
+      "id": "lug_04",
+      "nombre": "Mirador de la Loma de San Juan",
+      "nombre_en": "Loma de San Juan Viewpoint",
+      "categoria": "mirador",
+      "rutas": [
+        "naturaleza"
+      ],
+      "precio_entrada_bs": 0,
+      "horario": null,
+      "lat": -21.52925,
+      "lng": -64.737997,
+      "ubicacion_exacta": true,
+      "descripcion": {
+        "es": "Mirador con una estatua de Cristo y vistas de la ciudad. Muchos recorridos terminan aquí al atardecer.",
+        "en": "Viewpoint with a statue of Christ and views over the city. Many tours end here at sunset."
+      },
+      "fuente": "Wikivoyage (coordenadas), GuruWalk",
+      "verificado": true
+    },
+    {
+      "id": "lug_05",
+      "nombre": "Catedral de Tarija",
+      "nombre_en": "Tarija Cathedral",
+      "categoria": "religioso",
+      "rutas": [
+        "historica"
+      ],
+      "precio_entrada_bs": 0,
+      "horario": null,
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Catedral junto a la plaza que guarda los restos de personajes ilustres chapacos, entre ellos el fundador Luis de Fuentes y Vargas.",
+        "en": "Cathedral next to the main square holding the remains of prominent chapacos, including the founder Luis de Fuentes y Vargas."
+      },
+      "fuente": "Lonely Planet",
+      "verificado": false
+    },
+    {
+      "id": "lug_06",
+      "nombre": "Museo Nacional Paleontológico",
+      "nombre_en": "National Paleontological Museum",
+      "categoria": "museo",
+      "rutas": [
+        "historica"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Museo de dos pisos a una cuadra de la plaza, con fósiles de millones de años.",
+        "en": "Two-story museum one block from the main square, with fossils millions of years old."
+      },
+      "fuente": "Seguros Promo",
+      "verificado": false
+    },
+    {
+      "id": "lug_07",
+      "nombre": "Mercado Central",
+      "nombre_en": "Central Market",
+      "categoria": "mercado",
+      "rutas": [
+        "gastronomica"
+      ],
+      "precio_entrada_bs": 0,
+      "horario": null,
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Mercado céntrico con productos frescos, artesanías y cocina regional para probar platos típicos.",
+        "en": "Downtown market with fresh produce, crafts and regional cooking where you can try typical dishes."
+      },
+      "fuente": "ABC Color, Expedia",
+      "verificado": false
+    },
+    {
+      "id": "lug_08",
+      "nombre": "Represa San Jacinto",
+      "nombre_en": "San Jacinto Reservoir",
+      "categoria": "naturaleza",
+      "rutas": [
+        "naturaleza"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.593,
+      "lng": -64.76,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Embalse a unos 10 km de la ciudad, parada habitual de los tours. El nivel del agua cambia según la época del año.",
+        "en": "Reservoir about 10 km from the city, a common tour stop. The water level changes with the season."
+      },
+      "como_llegar": {
+        "es": "Referencial (puede estar desactualizado): trufis desde Ingavi y Campos por unos Bs 3; taxi entre Bs 15 y 20 por trayecto.",
+        "en": "For reference (may be outdated): shared vans from Ingavi and Campos for about Bs 3; taxi about Bs 15 to 20 each way."
+      },
+      "fuente": "Lonely Planet, estudio UAJMS (límites del embalse), El País",
+      "verificado": false
+    },
+    {
+      "id": "lug_09",
+      "nombre": "Valle de la Concepción",
+      "nombre_en": "Concepción Valley",
+      "categoria": "region",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": 0,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Zona vitivinícola a unos 25 km al sur de la ciudad (30 a 40 minutos en auto), con bodegas, degustaciones de vinos de altura y singani.",
+        "en": "Wine-growing area about 25 km south of the city (30 to 40 minutes by car), with wineries and tastings of high-altitude wines and singani."
+      },
+      "como_llegar": {
+        "es": "Referencial: trufis y colectivos desde calle Corrado (entre Trigo y Campero), cerca de Bs 10 por persona. Para visitar varias bodegas conviene contratar traslado o tour.",
+        "en": "For reference: shared vans from Corrado street (between Trigo and Campero), around Bs 10 per person. To visit several wineries, hire a transfer or tour."
+      },
+      "fuente": "ABC Color, Wikivoyage",
+      "verificado": false
+    },
+    {
+      "id": "lug_10",
+      "nombre": "Bodega Casa Vieja",
+      "nombre_en": "Casa Vieja Winery",
+      "categoria": "bodega",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Una de las bodegas más antiguas de Tarija, en Uriondo, con su estructura de adobe aún intacta. Se puede catar vino con platos locales.",
+        "en": "One of Tarija's oldest wineries, in Uriondo, with its adobe structure still intact. You can taste wine with local dishes."
+      },
+      "fuente": "Documento turístico de Tarija, AVYGEO",
+      "verificado": false
+    },
+    {
+      "id": "lug_11",
+      "nombre": "Bodega Campos de Solana",
+      "nombre_en": "Campos de Solana Winery",
+      "categoria": "bodega",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Considerada la bodega más premiada de Bolivia, con visitas guiadas y degustaciones en el Valle de la Concepción.",
+        "en": "Considered Bolivia's most awarded winery, offering guided visits and tastings in the Concepción Valley."
+      },
+      "fuente": "AVYGEO, TodoJujuy",
+      "verificado": false
+    },
+    {
+      "id": "lug_12",
+      "nombre": "Bodega Kohlberg",
+      "nombre_en": "Kohlberg Winery",
+      "categoria": "bodega",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Bodega reconocida del Valle de la Concepción con visitas guiadas y degustaciones.",
+        "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
+      },
+      "fuente": "TodoJujuy",
+      "verificado": false
+    },
+    {
+      "id": "lug_13",
+      "nombre": "Bodega Aranjuez",
+      "nombre_en": "Aranjuez Winery",
+      "categoria": "bodega",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Bodega reconocida del Valle de la Concepción con visitas guiadas y degustaciones.",
+        "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
+      },
+      "fuente": "TodoJujuy",
+      "verificado": false
+    },
+    {
+      "id": "lug_14",
+      "nombre": "Bodega Casa Real",
+      "nombre_en": "Casa Real Winery",
+      "categoria": "bodega",
+      "rutas": [
+        "vino"
+      ],
+      "precio_entrada_bs": null,
+      "horario": null,
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Bodega reconocida del Valle de la Concepción con visitas guiadas y degustaciones.",
+        "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
+      },
+      "fuente": "TodoJujuy",
+      "verificado": false
     }
   ],
   "comidas": [
     {
       "id": "com_01",
-      "nombre": "EJEMPLO Saice Chapaco",
+      "nombre": "Saice tarijeño",
+      "nombre_en": "Tarija-style saice (beef and pea stew)",
       "tipo": "plato",
-      "precio_aprox_bs": 35,
-      "donde_probarlo": "Mercado Central",
-      "rutas": [],
-      "lat": -21.5340,
-      "lng": -64.7290,
-      "descripcion": { "es": "Comida de ejemplo para pruebas", "en": "Example food for testing" }
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercado Central y restaurantes alrededor de la plaza",
+        "en": "Central Market and restaurants around the main square"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "El plato más representativo de la cocina tarijeña: guiso de carne con arvejas y papa, acompañado de arroz y ensalada. Se popularizó en la década de 1930.",
+        "en": "Tarija's most representative dish: a beef stew with peas and potatoes served with rice and salad. It became popular in the 1930s."
+      },
+      "fuente": "Los Tiempos, EcuRed",
+      "verificado": false
+    },
+    {
+      "id": "com_02",
+      "nombre": "Chancho a la cruz",
+      "nombre_en": "Chancho a la cruz (cross-roasted pig)",
+      "tipo": "plato",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Restaurantes de cocina regional y haciendas del valle",
+        "en": "Regional cuisine restaurants and farms in the valley"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Cerdo entero asado lentamente junto al fuego, atado a una cruz de metal. Muy asociado a Tarija y al Chaco, y típico de celebraciones.",
+        "en": "A whole pig slowly roasted beside the fire on a metal cross. Strongly associated with Tarija and the Chaco, and typical of celebrations."
+      },
+      "fuente": "TasteAtlas, ABC Color",
+      "verificado": false
+    },
+    {
+      "id": "com_03",
+      "nombre": "Ranga ranga",
+      "nombre_en": "Ranga ranga (traditional Tarija dish)",
+      "tipo": "plato",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercados y comedores tradicionales",
+        "en": "Markets and traditional eateries"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Plato tradicional tarijeño que aparece junto al saice y al picante de gallina en las muestras de comida típica.",
+        "en": "Traditional Tarija dish that appears alongside saice and picante de gallina at typical food showcases."
+      },
+      "fuente": "El Deber (fiesta de Santa Anita)",
+      "verificado": false
+    },
+    {
+      "id": "com_04",
+      "nombre": "Picana tarijeña",
+      "nombre_en": "Tarija picana (Christmas Eve dish)",
+      "tipo": "plato",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Casas tarijeñas en Nochebuena; consultar disponibilidad fuera de diciembre",
+        "en": "Tarija homes on Christmas Eve; check availability outside December"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Plato tradicional que se come sobre todo en Nochebuena. Cada familia tiene su toque particular.",
+        "en": "Traditional dish eaten mainly on Christmas Eve. Every family has its own twist."
+      },
+      "fuente": "El País (Tarija)",
+      "verificado": false
+    },
+    {
+      "id": "com_05",
+      "nombre": "Empanadas blanqueadas",
+      "nombre_en": "Blanqueada empanadas",
+      "tipo": "snack",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercados y panaderías tradicionales",
+        "en": "Markets and traditional bakeries"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Empanada tradicional tarijeña conocida como «blanqueada». Un clásico para el paso.",
+        "en": "Traditional Tarija empanada known as «blanqueada». A classic on-the-go snack."
+      },
+      "fuente": "ABC Color, Wikimedia Commons",
+      "verificado": false
+    },
+    {
+      "id": "com_06",
+      "nombre": "Quesillo fresco",
+      "nombre_en": "Fresh quesillo (cheese)",
+      "tipo": "snack",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercados y bodegas del valle",
+        "en": "Markets and wineries in the valley"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Queso fresco típico, habitual en la mesa tarijeña y en los almuerzos de la ruta del vino.",
+        "en": "Typical fresh cheese, common on Tarija tables and in wine route lunches."
+      },
+      "fuente": "ABC Color",
+      "verificado": false
+    },
+    {
+      "id": "com_07",
+      "nombre": "Rosquetes",
+      "nombre_en": "Rosquetes (traditional sweets)",
+      "tipo": "dulce",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercados y confiterías tradicionales",
+        "en": "Markets and traditional sweet shops"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Preparación dulce tradicional de la región.",
+        "en": "Traditional sweet treat of the region."
+      },
+      "fuente": "ABC Color",
+      "verificado": false
+    },
+    {
+      "id": "com_08",
+      "nombre": "Masitas tarijeñas",
+      "nombre_en": "Tarija sweet pastries (masitas)",
+      "tipo": "dulce",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercados y confiterías tradicionales",
+        "en": "Markets and traditional sweet shops"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Masitas dulces tradicionales de Tarija, ideales como recuerdo o acompañamiento del café.",
+        "en": "Traditional Tarija sweet pastries, great as a souvenir or with coffee."
+      },
+      "fuente": "Wikimedia Commons (categoría de cocina boliviana)",
+      "verificado": false
+    },
+    {
+      "id": "com_09",
+      "nombre": "Api con buñuelos",
+      "nombre_en": "Api with buñuelos (hot corn drink and fritters)",
+      "tipo": "bebida",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Mercado Campesino y mercados de la ciudad",
+        "en": "Mercado Campesino (farmers' market) and city markets"
+      },
+      "rutas": [
+        "gastronomica"
+      ],
+      "lat": -21.53392,
+      "lng": -64.734262,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Desayuno tradicional: bebida caliente de maíz (api) con buñuelos, que se sirve en los puestos del mercado.",
+        "en": "Traditional breakfast: a hot corn drink (api) with fritters (buñuelos), served at market stalls."
+      },
+      "fuente": "Expedia (guía de Tarija)",
+      "verificado": false
+    },
+    {
+      "id": "com_10",
+      "nombre": "Singani y vinos de altura",
+      "nombre_en": "Singani and high-altitude wines",
+      "tipo": "bebida",
+      "precio_aprox_bs": null,
+      "donde_probarlo": {
+        "es": "Bodegas del Valle de la Concepción",
+        "en": "Wineries in the Concepción Valley"
+      },
+      "rutas": [
+        "vino",
+        "gastronomica"
+      ],
+      "lat": -21.72,
+      "lng": -64.63,
+      "ubicacion_exacta": false,
+      "descripcion": {
+        "es": "Tarija es la capital vitivinícola de Bolivia: se prueban tannat, malbec, syrah y cabernet sauvignon, además del singani, el aguardiente local.",
+        "en": "Tarija is Bolivia's wine capital: try tannat, malbec, syrah and cabernet sauvignon, plus singani, the local spirit."
+      },
+      "fuente": "ABC Color, AVYGEO",
+      "verificado": false
     }
   ],
-  "eventos": [],
-  "frases": [],
-  "emergencia": []
+  "eventos": [
+    {
+      "id": "evt_01",
+      "nombre": "Carnaval Chapaco",
+      "nombre_en": "Chapaco Carnival",
+      "meses": [
+        2,
+        3
+      ],
+      "descripcion": {
+        "es": "Una de las fiestas más alegres de Tarija, con el Jueves de Comadres y Compadres. La fecha cambia cada año (en 2026 fue del 7 al 14 de febrero).",
+        "en": "One of Tarija's most joyful festivals, featuring Comadres and Compadres Thursdays. The date changes every year (in 2026 it ran from February 7 to 14)."
+      },
+      "fuente": "El Juguete Rabioso / eju.tv (2026), UAJMS",
+      "verificado": false
+    },
+    {
+      "id": "evt_02",
+      "nombre": "Vendimia Chapaca",
+      "nombre_en": "Chapaca Grape Harvest (Vendimia)",
+      "meses": [
+        2,
+        3
+      ],
+      "descripcion": {
+        "es": "Celebración de la cosecha de la uva en Uriondo, con danzas, comparsas y pisa de uva. En 2025 se realizó el 1 y 2 de marzo.",
+        "en": "Grape harvest celebration in Uriondo with dances, parades and grape stomping. In 2025 it took place on March 1 and 2."
+      },
+      "fuente": "El País (2025), Gobierno (destino Uriondo)",
+      "verificado": false
+    },
+    {
+      "id": "evt_03",
+      "nombre": "Pascua",
+      "nombre_en": "Easter",
+      "meses": [
+        3,
+        4
+      ],
+      "descripcion": {
+        "es": "Una de las fiestas tradicionales más importantes del calendario tarijeño. La fecha cambia cada año.",
+        "en": "One of the most important traditional festivals in Tarija's calendar. The date changes every year."
+      },
+      "fuente": "UAJMS (estudio de festividades)",
+      "verificado": false
+    },
+    {
+      "id": "evt_04",
+      "nombre": "Aniversario de Tarija",
+      "nombre_en": "Tarija Anniversary",
+      "meses": [
+        7
+      ],
+      "descripcion": {
+        "es": "La ciudad celebra su fundación, ocurrida el 4 de julio de 1574 por Luis de Fuentes y Vargas.",
+        "en": "The city celebrates its founding on July 4, 1574 by Luis de Fuentes y Vargas."
+      },
+      "fuente": "Kupi, El Deber",
+      "verificado": false
+    },
+    {
+      "id": "evt_05",
+      "nombre": "Fiesta de Santa Anita",
+      "nombre_en": "Santa Anita Festival",
+      "meses": [
+        7
+      ],
+      "descripcion": {
+        "es": "Fiesta de la niñez tarijeña en calle Cochabamba, con comidas típicas servidas en platos de miniatura. A fines de julio (en 2026, sábado 25 y domingo 26).",
+        "en": "Children's festival on Cochabamba street, with typical dishes served on miniature plates. Late July (in 2026, Saturday 25 and Sunday 26)."
+      },
+      "fuente": "El Deber (2026)",
+      "verificado": false
+    },
+    {
+      "id": "evt_06",
+      "nombre": "Peregrinación a Chaguaya",
+      "nombre_en": "Chaguaya Pilgrimage",
+      "meses": [
+        8
+      ],
+      "descripcion": {
+        "es": "Una de las mayores celebraciones de fe de Tarija, hacia el Santuario de la Virgen de Chaguaya. Fechas por confirmar.",
+        "en": "One of Tarija's biggest faith celebrations, a pilgrimage to the Sanctuary of the Virgin of Chaguaya. Dates to be confirmed."
+      },
+      "fuente": "Senado de Bolivia, El Juguete Rabioso / eju.tv",
+      "verificado": false
+    },
+    {
+      "id": "evt_07",
+      "nombre": "Fiesta Grande de San Roque",
+      "nombre_en": "San Roque Grand Festival",
+      "meses": [
+        9
+      ],
+      "descripcion": {
+        "es": "Fiesta del patrono de Tarija, Patrimonio Cultural Inmaterial de la Humanidad (UNESCO, 2021). Comienza a inicios de septiembre y se practica abstinencia de bebidas alcohólicas.",
+        "en": "Festival of Tarija's patron saint, a UNESCO Intangible Cultural Heritage (2021). It starts in early September and alcohol abstinence is observed."
+      },
+      "fuente": "UNESCO, El País",
+      "verificado": false
+    }
+  ],
+  "frases": [
+    {
+      "es": "¿Cuánto cuesta?",
+      "en": "How much is it?"
+    },
+    {
+      "es": "Necesito ayuda",
+      "en": "I need help"
+    },
+    {
+      "es": "Estoy perdido, ¿me puede ayudar?",
+      "en": "I'm lost, can you help me?"
+    },
+    {
+      "es": "¿Dónde está el baño?",
+      "en": "Where is the restroom?"
+    },
+    {
+      "es": "¿Cómo llego a la plaza?",
+      "en": "How do I get to the main square?"
+    },
+    {
+      "es": "¿Me puede llevar a este lugar?",
+      "en": "Can you take me to this place?"
+    },
+    {
+      "es": "¿Tiene una habitación disponible?",
+      "en": "Do you have a room available?"
+    },
+    {
+      "es": "¿El desayuno está incluido?",
+      "en": "Is breakfast included?"
+    },
+    {
+      "es": "Una mesa para dos, por favor",
+      "en": "A table for two, please"
+    },
+    {
+      "es": "¿Qué me recomienda probar?",
+      "en": "What do you recommend I try?"
+    },
+    {
+      "es": "La cuenta, por favor",
+      "en": "The check, please"
+    },
+    {
+      "es": "¿Aceptan tarjeta o solo efectivo?",
+      "en": "Do you accept cards or cash only?"
+    },
+    {
+      "es": "Necesito un médico",
+      "en": "I need a doctor"
+    },
+    {
+      "es": "¡Qué chura está Tarija!",
+      "en": "How lovely Tarija is!"
+    }
+  ],
+  "emergencia": [
+    {
+      "nombre": {
+        "es": "Policía (Radio Patrulla)",
+        "en": "Police"
+      },
+      "numero": "110",
+      "fuente": "Gobiernos de Canadá y Países Bajos, MZV Chequia",
+      "verificado": true
+    },
+    {
+      "nombre": {
+        "es": "Bomberos",
+        "en": "Fire department"
+      },
+      "numero": "119",
+      "fuente": "Gobiernos de Canadá y Países Bajos",
+      "verificado": true
+    },
+    {
+      "nombre": {
+        "es": "Ambulancia",
+        "en": "Ambulance"
+      },
+      "numero": "118",
+      "fuente": "MZV Chequia, fuel-prices.eu (puede variar por ciudad: confirmar en Tarija)",
+      "verificado": false
+    },
+    {
+      "nombre": {
+        "es": "Emergencias (línea única)",
+        "en": "Emergencies (single line)"
+      },
+      "numero": "911",
+      "fuente": "MZV Chequia (confirmar cobertura en Tarija)",
+      "verificado": false
+    }
+  ]
 }

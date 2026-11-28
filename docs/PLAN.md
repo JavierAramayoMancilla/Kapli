@@ -8,7 +8,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 - Skills: backend-flask, frontend-base
 
 ## Fase 1 — Datos (en paralelo con la 2)
-- [ ] tarija.json con datos reales (10 hosp., 10 lugares, 8 comidas, rutas, eventos, frases, emergencia)
+- [x] tarija.json con datos reales (10 hosp., 10 lugares, 8 comidas, rutas, eventos, frases, emergencia)
 - Criterio: tests/test_data.py en verde; coordenadas verificadas
 - Skill: datos-tarija
 
