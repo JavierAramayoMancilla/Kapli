@@ -18,7 +18,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 - Skills: backend-flask, gemini-ids, testing
 
 ## Fase 3 — Vista Chat
-- [ ] Burbujas, voz entrada/salida, Kapli animado, tarjetas con Cómo llegar, ES/EN, sugeridas
+- [x] Burbujas, voz entrada/salida, Kapli animado, tarjetas con Cómo llegar, ES/EN, sugeridas
 - Criterio: hablas → Kapli responde con voz y boca animada → tarjeta abre Google Maps
 - Skills: frontend-base, chat-voz
 
