@@ -1,0 +1,15 @@
+# Checklist de pruebas (celular, HTTPS)
+- [ ] Chat en ES y EN; el botón ES/EN cambia todo
+- [ ] Micrófono en Chrome (ES y EN); Kapli mueve la boca
+- [ ] Tarjetas: precio, Cómo llegar, favorito
+- [ ] Todos los ids de Gemini existen en tarija.json
+- [ ] Clima visible (la app no falla si Open-Meteo no responde)
+- [ ] Emergencia: llama y comparte ubicación
+- [ ] Frases suenan en ambos idiomas
+- [ ] Modo oscuro legible en todas las secciones
+- [ ] Estoy perdido: posición, precisión, cercanos ordenados
+- [ ] Mis puntos: guarda, lista, borra, Llevarme ahí
+- [ ] Presupuesto suma bien en Bs. y USD
+- [ ] Itinerario: se genera, PDF y QR funcionan
+- [ ] Rutas temáticas filtran bien
+- [ ] Video de respaldo grabado
