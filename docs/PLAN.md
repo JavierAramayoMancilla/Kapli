@@ -3,7 +3,7 @@ Orden de recorte (si falta tiempo): capacidades del chat (último primero) → p
 No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 
 ## Fase 0 — Base
-- [ ] app.py (/, /api/datos), index.html con 2 vistas y nav de 2 botones, style.css base
+- [x] app.py (/, /api/datos), index.html con 2 vistas y nav de 2 botones, style.css base
 - Criterio: `python app.py` muestra el header (ES/EN) y 2 pestañas; /api/datos muestra el JSON
 - Skills: backend-flask, frontend-base
 
