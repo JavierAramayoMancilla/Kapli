@@ -3,7 +3,7 @@ Recorte si falta tiempo: eventos → presupuesto → QR → rutas temáticas →
 No recortar: chat con voz, Kapli, mapa/cómo llegar, estoy perdido, Mis puntos.
 
 ## Fase 0 — Base (0:00–0:20)
-- [ ] Repo, ramas, esqueleto Flask + index.html, imágenes de Kapli, formato del JSON acordado
+- [x] Repo, ramas, esqueleto Flask + index.html, imágenes de Kapli, formato del JSON acordado
 - Criterio: `python app.py` sirve una página en `/`
 - Skill: backend-flask
 

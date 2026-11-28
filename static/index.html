@@ -1,1 +1,58 @@
-<!-- Interfaz de Kapli: header, nav inferior, secciones, scripts en orden (ver skill frontend-base) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapli - Tu Guía en Tarija</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-brand">
+      <img id="kapli" src="img/kapli_cerrada.png" alt="Kapli" width="40" height="40">
+      <span class="brand-name">Kapli</span>
+    </div>
+    <span id="clima"></span>
+    <div class="header-actions">
+      <button id="btnIdioma" aria-label="Cambiar idioma">ES</button>
+      <button id="btnTema" aria-label="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="chat" class="active"></section>
+    <section id="mapa"><div id="map"></div></section>
+    <section id="cerca"></section>
+    <section id="rutas"></section>
+    <section id="itinerario"></section>
+    <section id="presupuesto"></section>
+    <section id="puntos"></section>
+    <section id="favoritos"></section>
+    <section id="mas"></section>
+  </main>
+
+  <nav>
+    <button data-sec="chat" class="active" title="Chat">💬</button>
+    <button data-sec="mapa" title="Mapa">🗺️</button>
+    <button data-sec="cerca" title="Cerca">📍</button>
+    <button data-sec="rutas" title="Rutas">🧭</button>
+    <button data-sec="itinerario" title="Itinerario">📅</button>
+    <button data-sec="presupuesto" title="Presupuesto">💰</button>
+    <button data-sec="puntos" title="Mis Puntos">📌</button>
+    <button data-sec="favoritos" title="Favoritos">⭐</button>
+    <button data-sec="mas" title="Más">⋯</button>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/tarjetas.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/ubicacion.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/itinerario.js"></script>
+</body>
+</html>

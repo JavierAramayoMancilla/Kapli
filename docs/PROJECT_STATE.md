@@ -1,9 +1,10 @@
 # Estado del proyecto
-Última actualización:
-Fase actual: 0 — Base
+Última actualización: 2026-11-28
+Fase actual: 1 — Datos (en paralelo con Fase 2 — Backend)
 
 ## Hecho
 - Estructura de carpetas y skills
+- Fase 0: Esqueleto mínimo Flask (`app.py`), `static/index.html` con header, 9 pestañas y scripts en orden, `static/style.css` base mobile-first con variables CSS, y tests iniciales en verde.
 
 ## En curso
 
@@ -14,4 +15,4 @@ Fase actual: 0 — Base
 Ver docs/DECISIONS.md
 
 ## Próximo paso exacto
-Fase 0: esqueleto de app.py + index.html y acordar formato de tarija.json
+Fase 1: Cargar datos reales mínimos en `tarija.json` y validar con `tests/test_data.py` (Skill: `datos-tarija`).
