@@ -6,6 +6,9 @@ function mostrar(secId) {
   document.querySelectorAll("nav button").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.sec === secId);
   });
+  if (secId === "lugares" && typeof refrescarMapa === "function") {
+    refrescarMapa();
+  }
 }
 
 function iniciar() {
