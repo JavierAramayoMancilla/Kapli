@@ -1,15 +1,22 @@
 import os
 import json
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 
 load_dotenv()
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 CORS(app)
 
-# Cargar datos de tarija.json
+# Constante de tipo de cambio
+TASA_USD = 6.96  # verificar
+
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+# ---------- Datos ----------
 def cargar_datos():
     ruta = os.path.join(os.path.dirname(__file__), "tarija.json")
     with open(ruta, "r", encoding="utf-8") as f:
@@ -17,13 +24,105 @@ def cargar_datos():
 
 DATOS = cargar_datos()
 
+# Índice id -> elemento (hospedajes, lugares y comidas)
+INDEX = {}
+for coleccion in ("hospedajes", "lugares", "comidas"):
+    for it in DATOS.get(coleccion, []):
+        INDEX[it["id"]] = {**it, "coleccion": coleccion}
+
+# Datos completos para el prompt de la IA
+DATOS_IA = json.dumps(
+    {
+        k: DATOS.get(k, [])
+        for k in ("hospedajes", "lugares", "comidas", "rutas", "eventos", "frases", "emergencia")
+    },
+    ensure_ascii=False,
+)
+
+# ---------- Prompts ----------
+SYSTEM_CHAT = """Eres Kapli, un capibara vestido de chapaco que guía a turistas en Tarija, Bolivia.
+Personalidad: amable, cálida, con toques chapacos, respuestas CORTAS (máximo 4 frases).
+Idioma de respuesta: {{IDIOMA}}.
+Tipo de cambio de referencia: 1 USD = {{TASA_USD}} BOB.
+
+REGLAS:
+- Usa SOLO la información provista en DATOS. Nunca inventes lugares, precios ni coordenadas. Si no tienes la información, dilo con honestidad.
+- Los precios son aproximados: indícalos siempre como "desde Bs. X" o "~Bs. X".
+- Si el usuario pide presupuesto, calcula usando los precios de los DATOS y la tasa de referencia de {{TASA_USD}} Bs/USD.
+- Si el usuario pide un plan o itinerario, responde organizando por días y horas en el texto y puedes incluir hasta 8 "ids" en la lista de recomendaciones.
+- Para recomendaciones normales de lugares, hospedajes o comidas, incluye sus "id" en "ids" (máximo 4).
+- Si no hay recomendaciones o no aplican lugares específicos, "ids" debe ser una lista vacía [].
+
+Responde estrictamente en formato JSON válido con esta estructura:
+{"texto": "tu respuesta", "ids": ["id1", "id2"]}
+
+DATOS:
+{{DATOS}}
+"""
+
+
+def armar_system(plantilla, idioma):
+    nombre = "español" if idioma == "es" else "English"
+    return (
+        plantilla.replace("{{IDIOMA}}", nombre)
+        .replace("{{TASA_USD}}", str(TASA_USD))
+        .replace("{{DATOS}}", DATOS_IA)
+    )
+
+
+def llamar_gemini(system, contenido):
+    api_key = os.getenv("GEMINI_API_KEY")
+    client = genai.Client(api_key=api_key)
+    resp = client.models.generate_content(
+        model=MODEL,
+        contents=contenido,
+        config=types.GenerateContentConfig(
+            system_instruction=system,
+            response_mime_type="application/json",
+            temperature=0.4,
+        ),
+    )
+    return json.loads(resp.text)
+
+
+# ---------- Rutas ----------
 @app.route("/")
 def index():
     return send_from_directory(app.static_folder, "index.html")
 
+
 @app.route("/api/datos")
 def api_datos():
     return jsonify(DATOS)
+
+
+@app.route("/api/chat", methods=["POST"])
+def chat():
+    body = request.get_json(silent=True) or {}
+    texto = (body.get("texto") or "").strip()
+    idioma = body.get("idioma", "es")
+
+    if not texto:
+        return jsonify({"error": "mensaje vacío"}), 400
+
+    texto = texto[:500]
+
+    try:
+        r = llamar_gemini(armar_system(SYSTEM_CHAT, idioma), texto)
+        ids = r.get("ids", []) if isinstance(r, dict) else []
+        items = [INDEX[i] for i in ids if i in INDEX]
+        texto_resp = r.get("texto", "") if isinstance(r, dict) else ""
+        return jsonify({"texto": texto_resp, "items": items})
+    except Exception as e:
+        # Nunca imprimir ni exponer GEMINI_API_KEY
+        print("Error en /api/chat:", type(e).__name__)
+        msg = (
+            "Ups, tuve un problema al procesar tu consulta. ¿Puedes intentarlo de nuevo, che?"
+            if idioma == "es"
+            else "Oops, something went wrong while processing your request. Please try again."
+        )
+        return jsonify({"texto": msg, "items": []}), 200
+
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))

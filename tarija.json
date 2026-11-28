@@ -1,9 +1,45 @@
 {
   "centro": { "lat": -21.5355, "lng": -64.7296 },
   "rutas": [],
-  "hospedajes": [],
-  "lugares": [],
-  "comidas": [],
+  "hospedajes": [
+    {
+      "id": "hos_01",
+      "nombre": "EJEMPLO Hospedaje Central",
+      "tipo": "hotel",
+      "precio_desde_bs": 150,
+      "zona": "Centro",
+      "lat": -21.5355,
+      "lng": -64.7296,
+      "descripcion": { "es": "Hospedaje de ejemplo para pruebas", "en": "Example lodging for testing" },
+      "contacto": ""
+    }
+  ],
+  "lugares": [
+    {
+      "id": "lug_01",
+      "nombre": "EJEMPLO Plaza Principal",
+      "categoria": "historico",
+      "rutas": [],
+      "precio_entrada_bs": 0,
+      "horario": "24 h",
+      "lat": -21.5355,
+      "lng": -64.7296,
+      "descripcion": { "es": "Plaza de ejemplo para pruebas", "en": "Example square for testing" }
+    }
+  ],
+  "comidas": [
+    {
+      "id": "com_01",
+      "nombre": "EJEMPLO Saice Chapaco",
+      "tipo": "plato",
+      "precio_aprox_bs": 35,
+      "donde_probarlo": "Mercado Central",
+      "rutas": [],
+      "lat": -21.5340,
+      "lng": -64.7290,
+      "descripcion": { "es": "Comida de ejemplo para pruebas", "en": "Example food for testing" }
+    }
+  ],
   "eventos": [],
   "frases": [],
   "emergencia": []

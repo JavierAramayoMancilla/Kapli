@@ -1,5 +1,6 @@
-# /api/datos, /api/chat, /api/itinerario con llamar_gemini mockeado
-import json
+import pytest
+import app as app_module
+
 
 def test_index_sirve_html(client):
     res = client.get("/")
@@ -7,11 +8,82 @@ def test_index_sirve_html(client):
     assert b"Kapli" in res.data
     assert b"<!DOCTYPE html>" in res.data
 
+
 def test_api_datos_devuelve_tarija_json(client):
     res = client.get("/api/datos")
     assert res.status_code == 200
     data = res.get_json()
     assert isinstance(data, dict)
     assert "centro" in data
-    assert "lat" in data["centro"]
-    assert "lng" in data["centro"]
+    assert "hospedajes" in data
+    assert "lugares" in data
+    assert "comidas" in data
+    # Verifica que existan los 3 datos de ejemplo
+    assert any(h["id"] == "hos_01" for h in data["hospedajes"])
+    assert any(l["id"] == "lug_01" for l in data["lugares"])
+    assert any(c["id"] == "com_01" for c in data["comidas"])
+
+
+def test_chat_texto_vacio_devuelve_400(client):
+    # Texto vacío
+    res1 = client.post("/api/chat", json={"texto": ""})
+    assert res1.status_code == 400
+
+    # Solo espacios en blanco
+    res2 = client.post("/api/chat", json={"texto": "   "})
+    assert res2.status_code == 400
+
+    # Sin campo texto
+    res3 = client.post("/api/chat", json={})
+    assert res3.status_code == 400
+
+
+def test_chat_ids_inexistentes_se_descartan(client, monkeypatch):
+    # Gemini devuelve IDs válidos e inexistentes
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": "Aquí tienes opciones",
+            "ids": ["lug_01", "lug_fantasma", "com_inexistente"],
+        },
+    )
+    res = client.post("/api/chat", json={"texto": "¿Qué lugares hay?"})
+    assert res.status_code == 200
+    data = res.get_json()
+    assert "texto" in data
+    assert "items" in data
+    # Solo lug_01 existe en tarija.json
+    assert len(data["items"]) == 1
+    assert data["items"][0]["id"] == "lug_01"
+    assert data["items"][0]["nombre"] == "EJEMPLO Plaza Principal"
+
+
+def test_chat_error_gemini_devuelve_200_con_mensaje_es_y_en(client, monkeypatch):
+    def _gemini_error(sys, cont):
+        raise RuntimeError("Gemini error simulado")
+
+    monkeypatch.setattr(app_module, "llamar_gemini", _gemini_error)
+
+    # En español
+    res_es = client.post("/api/chat", json={"texto": "Hola", "idioma": "es"})
+    assert res_es.status_code == 200
+    data_es = res_es.get_json()
+    assert data_es["items"] == []
+    assert "problema" in data_es["texto"].lower() or "ups" in data_es["texto"].lower()
+
+    # En inglés
+    res_en = client.post("/api/chat", json={"texto": "Hello", "idioma": "en"})
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert data_en["items"] == []
+    assert "oops" in data_en["texto"].lower() or "wrong" in data_en["texto"].lower()
+
+
+def test_chat_respuesta_exitosa(client):
+    res = client.post("/api/chat", json={"texto": "Recomiéndame algo", "idioma": "es"})
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["texto"] == "¡Hola, che! Te recomiendo estos lugares."
+    assert len(data["items"]) == 1
+    assert data["items"][0]["id"] == "lug_01"

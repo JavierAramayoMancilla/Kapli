@@ -13,7 +13,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 - Skill: datos-tarija
 
 ## Fase 2 — Backend del chat
-- [ ] /api/chat con ids→datos reales; prompt con todos los datos y TASA_USD
+- [x] /api/chat con ids→datos reales; prompt con todos los datos y TASA_USD
 - Criterio: pregunta ES y EN devuelve {texto, items}; tests/test_api.py en verde
 - Skills: backend-flask, gemini-ids, testing
 
