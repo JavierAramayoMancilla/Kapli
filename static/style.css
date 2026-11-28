@@ -939,3 +939,22 @@ body.listening .mic,
     max-width: 92%;
   }
 }
+
+/* Pie de aplicación */
+.pie-app {
+  text-align: center;
+  padding: 8px 16px 12px;
+  font-size: 11px;
+}
+
+.pie-app a {
+  color: var(--mut);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pie-app a:hover {
+  color: var(--vino);
+  text-decoration: underline;
+}
+

@@ -273,7 +273,8 @@
         "en": "The heart of Tarija: a square with palm trees and gardens surrounded by cafés and historic buildings. It honors the city's founder (1574)."
       },
       "fuente": "Wikivoyage (coordenadas), AVYGEO",
-      "verificado": true
+      "verificado": true,
+      "aire_libre": true
     },
     {
       "id": "lug_02",
@@ -294,7 +295,8 @@
       },
       "contacto": "+591 4 6634201",
       "fuente": "Wikivoyage (coordenadas y teléfono), AVYGEO, Civitatis",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_03",
@@ -314,7 +316,8 @@
         "en": "White church from 1887 dedicated to Tarija's patron saint, on General Trigo street. It is lit up at night."
       },
       "fuente": "Wikivoyage (coordenadas), Lonely Planet",
-      "verificado": true
+      "verificado": true,
+      "aire_libre": false
     },
     {
       "id": "lug_04",
@@ -334,7 +337,8 @@
         "en": "Viewpoint with a statue of Christ and views over the city. Many tours end here at sunset."
       },
       "fuente": "Wikivoyage (coordenadas), GuruWalk",
-      "verificado": true
+      "verificado": true,
+      "aire_libre": true
     },
     {
       "id": "lug_05",
@@ -354,7 +358,8 @@
         "en": "Cathedral next to the main square holding the remains of prominent chapacos, including the founder Luis de Fuentes y Vargas."
       },
       "fuente": "Lonely Planet",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_06",
@@ -374,7 +379,8 @@
         "en": "Two-story museum one block from the main square, with fossils millions of years old."
       },
       "fuente": "Seguros Promo",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_07",
@@ -394,7 +400,8 @@
         "en": "Downtown market with fresh produce, crafts and regional cooking where you can try typical dishes."
       },
       "fuente": "ABC Color, Expedia",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_08",
@@ -418,7 +425,8 @@
         "en": "For reference (may be outdated): shared vans from Ingavi and Campos for about Bs 3; taxi about Bs 15 to 20 each way."
       },
       "fuente": "Lonely Planet, estudio UAJMS (límites del embalse), El País",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": true
     },
     {
       "id": "lug_09",
@@ -442,7 +450,8 @@
         "en": "For reference: shared vans from Corrado street (between Trigo and Campero), around Bs 10 per person. To visit several wineries, hire a transfer or tour."
       },
       "fuente": "ABC Color, Wikivoyage",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": true
     },
     {
       "id": "lug_10",
@@ -462,7 +471,8 @@
         "en": "One of Tarija's oldest wineries, in Uriondo, with its adobe structure still intact. You can taste wine with local dishes."
       },
       "fuente": "Documento turístico de Tarija, AVYGEO",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_11",
@@ -482,7 +492,8 @@
         "en": "Considered Bolivia's most awarded winery, offering guided visits and tastings in the Concepción Valley."
       },
       "fuente": "AVYGEO, TodoJujuy",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_12",
@@ -502,7 +513,8 @@
         "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
       },
       "fuente": "TodoJujuy",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_13",
@@ -522,7 +534,8 @@
         "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
       },
       "fuente": "TodoJujuy",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     },
     {
       "id": "lug_14",
@@ -542,7 +555,8 @@
         "en": "Well-known winery in the Concepción Valley with guided visits and tastings."
       },
       "fuente": "TodoJujuy",
-      "verificado": false
+      "verificado": false,
+      "aire_libre": false
     }
   ],
   "comidas": [

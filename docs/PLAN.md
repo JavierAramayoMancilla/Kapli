@@ -30,8 +30,9 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 
 ## Fase 5 — Capacidades del chat
 - [x] Presupuesto, itinerario, emergencia, frases, eventos, rutas (solo prompt/datos)
-- Criterio: cada una responde bien por chat en ES y EN
-- Skill: chat-capacidades
+- [x] Plus Clima: Open-Meteo con caché de 30m, tabla ES/EN, prompt con reglas (aire_libre, lluvia, calor) y enlace en pie
+- Criterio: cada una responde bien por chat en ES y EN; tests de clima en verde
+- Skill: chat-capacidades, backend-flask, gemini-ids
 
 ## Fase 6 — Cierre
 - [ ] Pruebas en celular, deploy, video de respaldo, ensayo de pitch
