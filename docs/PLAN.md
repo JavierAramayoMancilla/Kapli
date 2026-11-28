@@ -29,7 +29,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 - Skill: mis-lugares
 
 ## Fase 5 — Capacidades del chat
-- [ ] Presupuesto, itinerario, emergencia, frases, eventos, rutas (solo prompt/datos)
+- [x] Presupuesto, itinerario, emergencia, frases, eventos, rutas (solo prompt/datos)
 - Criterio: cada una responde bien por chat en ES y EN
 - Skill: chat-capacidades
 

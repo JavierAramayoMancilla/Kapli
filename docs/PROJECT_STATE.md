@@ -1,6 +1,6 @@
 # Estado del proyecto
 Última actualización: 2026-11-28
-Fase actual: 5 — Capacidades del chat
+Fase actual: 6 — Cierre
 
 ## Hecho
 - Estructura, .env y Gemini funcionando
@@ -13,12 +13,12 @@ Fase actual: 5 — Capacidades del chat
 - Corrección de animación de boca de Kapli: precarga de `kapli_cerrada.png` y `kapli_abierta.png`, alternancia en `kapli-avatar` cada 180 ms con `setInterval` al activarse `body.talking`, activación inmediata en `speechSynthesis.speak()`, persistencia fluida en cola de frases sin detenerse entre una y otra, y limpieza en `onend`/`onerror`/detener.
 - Fase 4 completada: Vista Mis lugares implementada (captura GPS con advertencia de precisión > 30 m aconsejando guardar en la puerta, formulario con nombre, tipo y nota, almacenamiento local en `localStorage` clave `puntos`, mapa Leaflet centrado en Tarija con marcadores interactivos y `map.invalidateSize()` al mostrar sección, listado de lugares con enlace «Llevarme ahí» a pie y opción de borrar, soporte bilingüe ES/EN en `i18n.js` y privacidad garantizada sin llamadas al servidor).
 - Mejora de mapa en Mis lugares: seguimiento GPS en vivo con `watchPosition` y `clearWatch` (punto azul pulsante y círculo de precisión `L.circle`), `flyTo` a zoom 18 precedido por `map.invalidateSize()`, marcadores personalizados `L.divIcon` por tipo (hospedaje, turístico, otro) sin imágenes externas, y animación CSS de caída/rebote junto a anillo "ping" expansivo durante 2 segundos al guardar nuevo punto.
+- Fase 5 completada: Capacidades del chat implementadas sin endpoints nuevos mediante el prompt de Kapli en `app.py` y `tarija.json` (presupuesto con Bs/USD y costos aproximados, itinerario por horas y días con paradas, comidas y tarjetas con «Cómo llegar», lista de teléfonos de emergencia 110/119/118/911, frases útiles con traducción preparadas para lectura en voz alta, eventos filtrados por mes actual y rutas temáticas según bloque rutas). Preguntas sugeridas dinámicas en `chat.js` en ES y EN, y cobertura de tests en `tests/test_api.py` (18 tests en verde).
 
 ## En curso
 
 ## Bloqueos / dudas
 - 30 ubicaciones aproximadas y 21 precios por confirmar documentados en `docs/DATOS_PENDIENTES.md`.
-- Definir confirmación de TASA_USD oficial/paralelo para presupuesto en Fase 5.
 
 ## Próximo paso exacto
-Fase 5: Capacidades del chat — Presupuesto, itinerario, emergencia, frases, eventos, rutas (Skill: `chat-capacidades`).
+Fase 6: Cierre — Pruebas en celular, deploy en Render/ngrok, video de respaldo y ensayo de pitch (Skill: `demo-deploy`).
