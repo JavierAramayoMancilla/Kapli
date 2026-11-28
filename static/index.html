@@ -38,15 +38,19 @@
       </div>
 
       <div class="spots" aria-label="Preguntas sugeridas">
-        <button class="chip" data-i18n="chip_comer" data-text="¿Dónde puedo comer algo típico?">🍲 Comida típica</button>
-        <button class="chip" data-i18n="chip_vino" data-text="¿Cómo visito la Ruta del Vino?">🍷 Ruta del Vino</button>
-        <button class="chip" data-i18n="chip_hospedaje" data-text="Recomiéndame un hospedaje céntrico">🏨 Hospedaje</button>
-        <button class="chip" data-i18n="chip_lugares" data-text="¿Qué lugares turísticos puedo visitar hoy?">🏛️ Lugares turísticos</button>
+        <button type="button" class="chip" data-i18n="chip_comer">🍲 ¿Dónde puedo comer algo típico?</button>
+        <button type="button" class="chip" data-i18n="chip_plan">📅 Plan de 1 día</button>
+        <button type="button" class="chip" data-i18n="chip_lugares">🏛️ ¿Qué lugares puedo visitar?</button>
+        <button type="button" class="chip" data-i18n="chip_hospedajes">🏨 Hospedajes económicos</button>
       </div>
 
       <div id="mensajes" class="mensajes" role="log" aria-live="polite"></div>
 
-      <form id="formChat" class="chat-controls" onsubmit="return false;">
+      <div class="chat-actions-bar">
+        <button type="button" id="btnDetenerVoz" class="btn-detener-voz" style="display:none;" data-i18n="btn_detener_voz">⏹️ Detener voz</button>
+      </div>
+
+      <form id="formChat" class="chat-controls">
         <input type="text" id="inputChat" placeholder="Pregúntale a Kapli..." data-i18n-ph="placeholder_chat" autocomplete="off">
         <button type="button" id="btnMic" class="btn-icon" aria-label="Hablar por micrófono" title="Hablar">🎤</button>
         <button type="submit" id="btnEnviar" class="btn-enviar" data-i18n="btn_enviar">Enviar</button>

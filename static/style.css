@@ -346,6 +346,47 @@ body.listening .capy {
   box-shadow: 0 2px 6px rgba(60, 45, 36, 0.08);
 }
 
+.mensaje.escribiendo {
+  align-self: flex-start;
+  background: var(--cream);
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.88rem;
+  border: 1.5px dashed var(--border);
+  border-radius: 18px 18px 18px 4px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.btn-detener-voz {
+  all: unset;
+  cursor: pointer;
+  background: #c24040;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 6px rgba(194, 64, 64, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-detener-voz:hover {
+  background: #a82e2e;
+  transform: translateY(-1px);
+}
+
 /* Controles de Entrada de Chat */
 .chat-controls {
   display: flex;
@@ -468,6 +509,67 @@ body.listening .capy {
   color: var(--wine);
   margin-bottom: 6px;
   font-size: 1.1rem;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-precio {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--terra);
+}
+
+.card-aprox {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #925828;
+  background: #faecd7;
+  border: 1px dashed #deb07c;
+  padding: 2px 7px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+.btn-llegar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--wine);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: transform 0.15s, background 0.15s;
+  box-shadow: 0 2px 6px rgba(125, 26, 42, 0.2);
+}
+
+.btn-llegar:hover {
+  background: var(--terra);
+  transform: translateY(-1px);
 }
 
 /* Footer */
