@@ -1,6 +1,6 @@
 # Estado del proyecto
 Última actualización: 2026-11-28
-Fase actual: 4 — Vista Mis lugares
+Fase actual: 5 — Capacidades del chat
 
 ## Hecho
 - Estructura, .env y Gemini funcionando
@@ -10,11 +10,13 @@ Fase actual: 4 — Vista Mis lugares
 - Fase 2 completada: endpoint `/api/chat` en `app.py` con mapeo de IDs a `INDEX`, prompt completo con todos los datos y `TASA_USD = 6.96`, validaciones y tests en `tests/test_api.py`.
 - Skill `chat-voz` actualizada para reflejar la animación con `body.talking` y boca superpuesta.
 - Fase 3 completada: Vista Chat implementada (burbujas, indicador escribiendo, fallback amable en ES/EN, función única `tarjeta()` en `tarjetas.js` con Google Maps, precios y nota aproximada, Web Speech API para STT con `es-BO`/`es-419`/`en-US` y `body.listening`, TTS con `speechSynthesis`, `body.talking` y botón detener voz, globo `#status`, preguntas sugeridas conectadas y soporte ES/EN persistido en `localStorage`).
+- Fase 4 completada: Vista Mis lugares implementada (captura GPS con advertencia de precisión > 30 m aconsejando guardar en la puerta, formulario con nombre, tipo y nota, almacenamiento local en `localStorage` clave `puntos`, mapa Leaflet centrado en Tarija con marcadores interactivos y `map.invalidateSize()` al mostrar sección, listado de lugares con enlace «Llevarme ahí» a pie y opción de borrar, soporte bilingüe ES/EN en `i18n.js` y privacidad garantizada sin llamadas al servidor).
 
 ## En curso
 
 ## Bloqueos / dudas
 - 30 ubicaciones aproximadas y 21 precios por confirmar documentados en `docs/DATOS_PENDIENTES.md`.
+- Definir confirmación de TASA_USD oficial/paralelo para presupuesto en Fase 5.
 
 ## Próximo paso exacto
-Fase 4: Vista Mis lugares — Guardar con GPS, mapa Leaflet, listar, borrar, Llevarme ahí (Skill: `mis-lugares`).
+Fase 5: Capacidades del chat — Presupuesto, itinerario, emergencia, frases, eventos, rutas (Skill: `chat-capacidades`).

@@ -23,7 +23,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 - Skills: frontend-base, chat-voz
 
 ## Fase 4 — Vista Mis lugares
-- [ ] Guardar con GPS, mapa Leaflet, listar, borrar, Llevarme ahí
+- [x] Guardar con GPS, mapa Leaflet, listar, borrar, Llevarme ahí
 - Criterio: en celular con HTTPS, guardas un punto y «Llevarme ahí» abre la ruta
 - Skill: mis-lugares
 
