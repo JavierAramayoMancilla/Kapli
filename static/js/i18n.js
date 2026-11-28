@@ -96,6 +96,9 @@ function aplicarIdioma() {
 function setIdioma(nuevo) {
   window.idioma = nuevo;
   localStorage.setItem("idioma", nuevo);
+  if (typeof detenerVoz === "function") {
+    detenerVoz();
+  }
   aplicarIdioma();
 }
 
