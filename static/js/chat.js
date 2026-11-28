@@ -63,6 +63,20 @@ const PREGUNTAS_SUGERIDAS = [
     prompt_en: "I need the ambulance and medical emergency number in Tarija"
   },
   {
+    key: "chip_frases",
+    es: "🗣️ Frases útiles para el viaje",
+    en: "🗣️ Useful travel phrases",
+    prompt_es: "¿Qué frases útiles o expresiones chapacas me recomiendas para moverme en Tarija?",
+    prompt_en: "What useful phrases or local expressions do you recommend for traveling in Tarija?"
+  },
+  {
+    key: "chip_frase_chura",
+    es: "✨ ¿Qué significa «chura»?",
+    en: "✨ What does «chura» mean?",
+    prompt_es: "¿Qué significa la frase «¡Qué chura está Tarija!» y cómo se dice en inglés?",
+    prompt_en: "What does the phrase «¡Qué chura está Tarija!» mean and how do you translate it?"
+  },
+  {
     key: "chip_lugares",
     es: "🏛️ Lugares para visitar",
     en: "🏛️ Places to visit",

@@ -244,4 +244,51 @@ def test_chat_capacidad_emergencia(client, monkeypatch):
     assert "118" in data_en["texto"]
 
 
+def test_chat_capacidad_frases(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "¡Una frase bien chapaca, che! «¡Qué chura está Tarija!» significa "
+                "«How lovely Tarija is!». Úsala cuando admires nuestros paisajes."
+            ),
+            "ids": [],
+        },
+    )
+    # En español
+    res = client.post(
+        "/api/chat",
+        json={"texto": "¿Qué frases útiles me recomiendas?", "idioma": "es"},
+    )
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["items"] == []
+    assert "Qué chura está Tarija" in data["texto"]
+    assert "How lovely Tarija is!" in data["texto"]
+
+    # En inglés
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "A very useful local phrase is «¿Cuánto cuesta?», which translates to "
+                "«How much is it?». Perfect for markets!"
+            ),
+            "ids": [],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "Give me a useful phrase", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert data_en["items"] == []
+    assert "¿Cuánto cuesta?" in data_en["texto"]
+    assert "How much is it?" in data_en["texto"]
+
+
+
 
