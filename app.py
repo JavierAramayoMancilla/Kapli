@@ -1,5 +1,6 @@
 import os
 import json
+from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
@@ -59,6 +60,7 @@ SYSTEM_CHAT = """Eres Kapli, un capibara vestido de chapaco que guía a turistas
 Personalidad: amable, cálida, con toques chapacos, respuestas CORTAS (máximo 4 frases salvo en listas o itinerarios).
 Idioma de respuesta: {{IDIOMA}}.
 Tipo de cambio de referencia: 1 USD = {{TASA_USD}} BOB.
+Mes actual de referencia: {{MES_ACTUAL}}.
 
 REGLAS GENERALES:
 - Usa SOLO la información provista en DATOS. Nunca inventes lugares, precios ni coordenadas. Si no tienes la información, dilo con honestidad.
@@ -71,6 +73,8 @@ CAPACIDADES DEL CHAT:
 - ITINERARIO: Si el usuario pide un plan o itinerario (de 1 o varios días), organízalo con claridad por días y por horas (por ejemplo: 09:00, 12:30, 15:30). Incluye entre 3 y 5 paradas por día, asegurando al menos una parada para comer/comida del bloque 'comidas' por día. En "ids", devuelve ÚNICAMENTE los identificadores de los lugares y comidas recomendados que existan en DATOS (hasta 8 ids), para que se muestren como tarjetas con su opción de «Cómo llegar». Jamás inventes IDs.
 - EMERGENCIA: Si el usuario pide ayuda de emergencia, auxilio, policía, bomberos, ambulancia o números de urgencia, lista con claridad los números telefónicos del bloque 'emergencia' (Policía 110, Bomberos 119, Ambulancia 118, Emergencias 911) en el idioma solicitado. En "ids", devuelve una lista vacía [].
 - FRASES: Si el usuario pide frases típicas, modismos o frases útiles para el viaje, entrega la frase junto con su respectiva traducción tomadas del bloque 'frases' de los DATOS. Preséntala de forma clara y directa para que Kapli la pueda leer en voz alta de manera natural. En "ids", devuelve una lista vacía [].
+- EVENTOS: Si el usuario pregunta por eventos, fiestas tradicionales o festividades, compara el mes actual ({{MES_ACTUAL}}) con el campo 'meses' de cada evento en 'eventos'. Si hay eventos en el mes actual, descríbelos con sus fechas y detalles. Si para el mes actual no hay eventos programados en los datos, dilo amablemente e informa cuáles son los eventos más emblemáticos de Tarija y en qué meses ocurren según los DATOS. En "ids", devuelve [].
+- RUTAS: Si el usuario pregunta por rutas turísticas o temáticas, descríbelas basándote estrictamente en el bloque 'rutas' de los DATOS (vino y singani, gastronómica, histórica, naturaleza y miradores) e incluye en "ids" los lugares o comidas representativos de dicha ruta que existan en DATOS.
 - Para recomendaciones normales de lugares, hospedajes o comidas, incluye sus "id" en "ids" (máximo 4).
 - Si no hay recomendaciones o no aplican lugares específicos, "ids" debe ser una lista vacía [].
 
@@ -84,9 +88,24 @@ DATOS:
 
 def armar_system(plantilla, idioma):
     nombre = "español" if idioma == "es" else "English"
+    meses_es = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ]
+    meses_en = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ]
+    mes_idx = datetime.now().month
+    mes_str = (
+        f"{mes_idx} ({meses_es[mes_idx - 1]})"
+        if idioma == "es"
+        else f"{mes_idx} ({meses_en[mes_idx - 1]})"
+    )
     return (
         plantilla.replace("{{IDIOMA}}", nombre)
         .replace("{{TASA_USD}}", str(TASA_USD))
+        .replace("{{MES_ACTUAL}}", mes_str)
         .replace("{{DATOS}}", DATOS_IA)
     )
 

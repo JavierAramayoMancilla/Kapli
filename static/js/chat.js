@@ -77,6 +77,20 @@ const PREGUNTAS_SUGERIDAS = [
     prompt_en: "What does the phrase «¡Qué chura está Tarija!» mean and how do you translate it?"
   },
   {
+    key: "chip_eventos_mes",
+    es: "🎉 Eventos de este mes",
+    en: "🎉 Events this month",
+    prompt_es: "¿Qué eventos o fiestas tradicionales hay este mes en Tarija?",
+    prompt_en: "What festivals or events are happening this month in Tarija?"
+  },
+  {
+    key: "chip_rutas_tarija",
+    es: "🍇 Ruta del vino y rutas temáticas",
+    en: "🍇 Wine and themed routes",
+    prompt_es: "¿Cuáles son las rutas turísticas temáticas de Tarija y qué lugares abarcan?",
+    prompt_en: "What themed tourist routes exist in Tarija and what places do they cover?"
+  },
+  {
     key: "chip_lugares",
     es: "🏛️ Lugares para visitar",
     en: "🏛️ Places to visit",

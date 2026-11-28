@@ -290,5 +290,102 @@ def test_chat_capacidad_frases(client, monkeypatch):
     assert "How much is it?" in data_en["texto"]
 
 
+def test_chat_capacidad_eventos(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "Para este mes no tenemos festivales mayores registrados en Tarija, che. "
+                "Pero las grandes fiestas del año son el Carnaval Chapaco (febrero/marzo) "
+                "y la Fiesta Grande de San Roque en septiembre."
+            ),
+            "ids": [],
+        },
+    )
+    # En español
+    res = client.post(
+        "/api/chat",
+        json={"texto": "¿Qué eventos hay este mes?", "idioma": "es"},
+    )
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["items"] == []
+    assert "Carnaval Chapaco" in data["texto"] or "San Roque" in data["texto"]
+
+    # En inglés con mes que sí tiene eventos (ej. febrero)
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "This month features the famous Carnaval Chapaco with parades and typical music!"
+            ),
+            "ids": [],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "What events are happening this month?", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert data_en["items"] == []
+    assert "Carnaval Chapaco" in data_en["texto"]
+
+
+def test_chat_capacidad_rutas(client, monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "¡Tarija tiene 4 hermosas rutas temáticas, che!\n"
+                "🍇 Ruta del vino y singani (bodegas coloniales e industriales)\n"
+                "🍲 Ruta gastronómica (mercados, saice, empanadas blanqueadas)\n"
+                "🏛️ Ruta histórica (Casa Dorada, Castillo Azul)\n"
+                "🌄 Naturaleza y miradores (Loma de San Juan y Rincón de la Vitoria)"
+            ),
+            "ids": ["lug_01", "lug_02", "com_01"],
+        },
+    )
+    # En español
+    res = client.post(
+        "/api/chat",
+        json={"texto": "¿Qué rutas turísticas hay en Tarija?", "idioma": "es"},
+    )
+    assert res.status_code == 200
+    data = res.get_json()
+    assert "Ruta del vino y singani" in data["texto"]
+    assert "Ruta gastronómica" in data["texto"]
+    assert len(data["items"]) == 3
+    assert any(it["id"] == "lug_01" for it in data["items"])
+
+    # En inglés
+    monkeypatch.setattr(
+        app_module,
+        "llamar_gemini",
+        lambda sys, cont: {
+            "texto": (
+                "Tarija offers 4 themed routes:\n"
+                "🍇 Wine and singani route\n"
+                "🍲 Food route\n"
+                "🏛️ Historic route\n"
+                "🌄 Nature and viewpoints"
+            ),
+            "ids": ["lug_02"],
+        },
+    )
+    res_en = client.post(
+        "/api/chat",
+        json={"texto": "Tell me about the themed routes in Tarija", "idioma": "en"},
+    )
+    assert res_en.status_code == 200
+    data_en = res_en.get_json()
+    assert "Wine and singani route" in data_en["texto"]
+    assert len(data_en["items"]) == 1
+
+
+
 
 
