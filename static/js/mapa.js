@@ -3,6 +3,9 @@
 const TARIJA_CENTRO = [-21.53392, -64.734262];
 window.map = null;
 window.capaPuntos = null;
+window.capaGps = null;
+let marcadorGps = null;
+let circuloGps = null;
 
 function iniciarMapa() {
   const mapEl = document.getElementById("map");
@@ -25,6 +28,7 @@ function iniciarMapa() {
   }).addTo(window.map);
 
   window.capaPuntos = L.layerGroup().addTo(window.map);
+  window.capaGps = L.layerGroup().addTo(window.map);
 
   if (typeof getPuntos === "function") {
     actualizarMarcadoresMapa(getPuntos());
@@ -39,13 +43,69 @@ function refrescarMapa() {
   }
 }
 
-function centrarEnPunto(lat, lng) {
+function volarAPosicion(lat, lng, zoom = 18) {
   if (window.map && typeof lat === "number" && typeof lng === "number") {
-    window.map.setView([lat, lng], 16);
+    window.map.invalidateSize();
+    window.map.flyTo([lat, lng], zoom, { animate: true, duration: 1.2 });
   }
 }
 
-function actualizarMarcadoresMapa(puntos) {
+function centrarEnPunto(lat, lng) {
+  volarAPosicion(lat, lng, 18);
+}
+
+function actualizarGpsEnMapa(lat, lng, precision) {
+  if (!window.map) return;
+  if (!window.capaGps) {
+    window.capaGps = L.layerGroup().addTo(window.map);
+  }
+
+  const gpsIcon = L.divIcon({
+    className: "gps-div-icon",
+    html: `
+      <div class="gps-dot-container" aria-label="Ubicación GPS">
+        <div class="gps-dot-pulse"></div>
+        <div class="gps-dot-core"></div>
+      </div>
+    `,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+  });
+
+  if (!marcadorGps) {
+    marcadorGps = L.marker([lat, lng], {
+      icon: gpsIcon,
+      zIndexOffset: 1000
+    }).addTo(window.capaGps);
+  } else {
+    marcadorGps.setLatLng([lat, lng]);
+  }
+
+  const colorGps = getComputedStyle(document.documentElement).getPropertyValue("--gps-blue").trim() || "#1a73e8";
+
+  if (!circuloGps) {
+    circuloGps = L.circle([lat, lng], {
+      radius: precision || 10,
+      color: colorGps,
+      weight: 1.5,
+      fillColor: colorGps,
+      fillOpacity: 0.15
+    }).addTo(window.capaGps);
+  } else {
+    circuloGps.setLatLng([lat, lng]);
+    circuloGps.setRadius(precision || 10);
+  }
+}
+
+function limpiarGpsMapa() {
+  if (window.capaGps) {
+    window.capaGps.clearLayers();
+  }
+  marcadorGps = null;
+  circuloGps = null;
+}
+
+function actualizarMarcadoresMapa(puntos, idNuevo = null) {
   if (!window.map || !window.capaPuntos) {
     return;
   }
@@ -60,10 +120,30 @@ function actualizarMarcadoresMapa(puntos) {
       return;
     }
 
-    const icono = p.tipo === "hospedaje" ? "🏨" : p.tipo === "turistico" ? "🏞️" : "📌";
-    const tipoTexto = typeof t === "function" ? t("form_tipo_" + (p.tipo || "otro")) : (p.tipo || "otro");
+    const tipo = p.tipo || "otro";
+    const icono = tipo === "hospedaje" ? "🏨" : tipo === "turistico" ? "🏞️" : "📌";
+    const esNuevo = p.id === idNuevo;
+
+    const tipoTexto = typeof t === "function" ? t("form_tipo_" + tipo) : tipo;
     const labelLlegar = typeof t === "function" ? t("llevarme_ahi") : "Llevarme ahí";
     const urlRuta = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
+
+    const htmlIcono = `
+      <div class="marcador-div ${esNuevo ? "marcador-nuevo" : ""}">
+        ${esNuevo ? '<div class="marcador-ping-ring"></div>' : ""}
+        <div class="marcador-pin tipo-${tipo}">
+          <span class="marcador-icono">${icono}</span>
+        </div>
+      </div>
+    `;
+
+    const customIcon = L.divIcon({
+      className: "marcador-leaflet-custom",
+      html: htmlIcono,
+      iconSize: [36, 42],
+      iconAnchor: [18, 40],
+      popupAnchor: [0, -38]
+    });
 
     const popupHtml = `
       <div class="popup-punto">
@@ -74,9 +154,24 @@ function actualizarMarcadoresMapa(puntos) {
       </div>
     `;
 
-    L.marker([p.lat, p.lng])
+    const marcador = L.marker([p.lat, p.lng], {
+      icon: customIcon,
+      zIndexOffset: esNuevo ? 500 : 0
+    })
       .addTo(window.capaPuntos)
       .bindPopup(popupHtml);
+
+    if (esNuevo) {
+      setTimeout(() => {
+        const el = marcador.getElement();
+        if (el) {
+          const ring = el.querySelector(".marcador-ping-ring");
+          if (ring) ring.remove();
+          const wrapper = el.querySelector(".marcador-div");
+          if (wrapper) wrapper.classList.remove("marcador-nuevo");
+        }
+      }, 2000);
+    }
   });
 }
 
@@ -89,5 +184,12 @@ function escapeHtml(texto) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
+window.volarAPosicion = volarAPosicion;
+window.centrarEnPunto = centrarEnPunto;
+window.actualizarGpsEnMapa = actualizarGpsEnMapa;
+window.limpiarGpsMapa = limpiarGpsMapa;
+window.actualizarMarcadoresMapa = actualizarMarcadoresMapa;
+window.refrescarMapa = refrescarMapa;
 
 document.addEventListener("DOMContentLoaded", iniciarMapa);

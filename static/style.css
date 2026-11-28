@@ -13,6 +13,15 @@
   --header-bg: #fffaf2;
   --font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
+  --gps-blue: #1a73e8;
+  --gps-pulse: rgba(26, 115, 232, 0.35);
+  --gps-border: #ffffff;
+  --tipo-hospedaje: #7d1a2a;
+  --tipo-turistico: #2d7a46;
+  --tipo-otro: #c46824;
+  --pin-border: #ffffff;
+  --pin-shadow: rgba(60, 45, 36, 0.28);
+  --pin-ping-color: var(--wine);
 }
 
 * {
@@ -600,6 +609,163 @@ body.listening .capy {
   border: 3px solid #fffaf2;
   box-shadow: 0 8px 20px rgba(90, 58, 32, 0.12);
   margin-bottom: 16px;
+}
+
+/* Marcador GPS en vivo */
+.gps-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.gps-dot-container {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-dot-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gps-pulse);
+  animation: gpsPulsar 1.8s ease-out infinite;
+}
+
+.gps-dot-core {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gps-blue);
+  border: 2px solid var(--gps-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+@keyframes gpsPulsar {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Marcadores guardados personalizados */
+.marcador-leaflet-custom {
+  background: transparent !important;
+  border: none !important;
+}
+
+.marcador-div {
+  position: relative;
+  width: 36px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marcador-pin {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--pin-border);
+  box-shadow: 0 4px 10px var(--pin-shadow);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.marcador-pin.tipo-hospedaje {
+  background: var(--tipo-hospedaje);
+}
+
+.marcador-pin.tipo-turistico {
+  background: var(--tipo-turistico);
+}
+
+.marcador-pin.tipo-otro {
+  background: var(--tipo-otro);
+}
+
+.marcador-icono {
+  transform: rotate(45deg);
+  font-size: 15px;
+  line-height: 1;
+  display: block;
+  user-select: none;
+}
+
+.marcador-pin:hover {
+  transform: rotate(-45deg) scale(1.15);
+}
+
+/* Animación de caída o rebote para el marcador nuevo */
+.marcador-nuevo .marcador-pin {
+  animation: marcadorCaidaRebote 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes marcadorCaidaRebote {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px) rotate(-45deg) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(8px) rotate(-45deg) scale(1.15);
+  }
+  80% {
+    transform: translateY(-4px) rotate(-45deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-45deg) scale(1);
+  }
+}
+
+/* Anillo que se expande (efecto "ping") durante 2 segundos */
+.marcador-ping-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -18px;
+  border-radius: 50%;
+  border: 3px solid var(--pin-ping-color);
+  pointer-events: none;
+  animation: marcadorPing 2s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes marcadorPing {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
 }
 
 .lista-puntos {

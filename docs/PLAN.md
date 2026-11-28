@@ -24,6 +24,7 @@ No recortar: chat con voz, Kapli, tarjetas con Cómo llegar, Mis lugares.
 
 ## Fase 4 — Vista Mis lugares
 - [x] Guardar con GPS, mapa Leaflet, listar, borrar, Llevarme ahí
+- [x] Mejoras de mapa: GPS en vivo pulsante con círculo de precisión (watchPosition/clearWatch), flyTo zoom 18 con invalidateSize previo, marcadores con L.divIcon por tipo (sin imágenes externas) y animación de caída/rebote con anillo ping de 2s al guardar
 - Criterio: en celular con HTTPS, guardas un punto y «Llevarme ahí» abre la ruta
 - Skill: mis-lugares
 

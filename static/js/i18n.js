@@ -50,7 +50,9 @@ const TR = {
     confirm_borrar_punto: "¿Deseas eliminar este lugar de tu lista?",
     puntos_vacio: "Aún no guardaste lugares. ¡Toca «Guardar este lugar» para registrar tu hospedaje o sitios favoritos!",
     mi_lugar_defecto: "Mi lugar",
-    precision_aprox: "Precisión"
+    precision_aprox: "Precisión",
+    gps_ubicacion_actual: "Tu ubicación actual",
+    gps_precision_radio: "Precisión: ±{acc} m"
   },
   en: {
     badge_turismo: "🍇 Tourist guide · Tarija, Bolivia",
@@ -101,7 +103,9 @@ const TR = {
     confirm_borrar_punto: "Do you want to delete this place from your list?",
     puntos_vacio: "No saved places yet. Tap “Save this place” to save your lodging or favorite spots!",
     mi_lugar_defecto: "My place",
-    precision_aprox: "Accuracy"
+    precision_aprox: "Accuracy",
+    gps_ubicacion_actual: "Your current location",
+    gps_precision_radio: "Accuracy: ±{acc} m"
   }
 };
 

@@ -2,6 +2,8 @@
 
 const CLAVE_PUNTOS = "puntos";
 let posicionPendiente = null;
+let gpsWatchId = null;
+let formularioAbierto = false;
 
 function getPuntos() {
   try {
@@ -20,6 +22,21 @@ function setPuntos(puntos) {
   }
 }
 
+function detenerGpsWatch() {
+  if (gpsWatchId !== null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+    gpsWatchId = null;
+  }
+}
+
+function restaurarBotonGuardar() {
+  const btn = document.getElementById("btnGuardarLugar");
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = typeof t === "function" ? t("btn_guardar_lugar") : "📍 Guardar este lugar";
+  }
+}
+
 function solicitarUbicacion() {
   if (!navigator.geolocation) {
     alert(typeof t === "function" ? t("error_gps_soporte") : "Tu navegador no soporta GPS.");
@@ -27,34 +44,17 @@ function solicitarUbicacion() {
   }
 
   const btn = document.getElementById("btnGuardarLugar");
-  const textoOriginal = btn ? btn.textContent : "";
   if (btn) {
     btn.disabled = true;
     btn.textContent = typeof t === "function" ? t("gps_obteniendo") : "Obteniendo ubicación GPS…";
   }
 
-  function restaurarBoton() {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = typeof t === "function" ? t("btn_guardar_lugar") : textoOriginal;
-    }
-  }
+  detenerGpsWatch();
 
-  navigator.geolocation.getCurrentPosition(
+  gpsWatchId = navigator.geolocation.watchPosition(
     (pos) => {
-      restaurarBoton();
       const coords = pos.coords;
       const precision = Math.round(coords.accuracy);
-
-      if (precision > 30) {
-        const plantilla = typeof t === "function"
-          ? t("confirm_precision_baja")
-          : "Precisión baja (±{acc} m). Te aconsejamos guardar en la puerta o al aire libre. ¿Deseas guardar de todos modos?";
-        const msg = plantilla.replace("{acc}", precision);
-        if (!confirm(msg)) {
-          return;
-        }
-      }
 
       posicionPendiente = {
         lat: coords.latitude,
@@ -62,19 +62,45 @@ function solicitarUbicacion() {
         precision: precision
       };
 
-      mostrarFormularioPunto(posicionPendiente);
+      // Mientras se obtiene el GPS: mostrar punto azul pulsante y círculo de precisión
+      if (typeof actualizarGpsEnMapa === "function") {
+        actualizarGpsEnMapa(posicionPendiente.lat, posicionPendiente.lng, precision);
+      }
+
+      // Si el formulario aún no está abierto, pedir confirmación si la precisión es baja y abrirlo
+      if (!formularioAbierto) {
+        if (precision > 30) {
+          const plantilla = typeof t === "function"
+            ? t("confirm_precision_baja")
+            : "Precisión baja (±{acc} m). Te aconsejamos guardar en la puerta o al aire libre. ¿Deseas guardar de todos modos?";
+          const msg = plantilla.replace("{acc}", precision);
+          if (!confirm(msg)) {
+            ocultarFormularioPunto();
+            return;
+          }
+        }
+        mostrarFormularioPunto(posicionPendiente);
+      } else {
+        // Formulario ya abierto: actualizar precisión en tiempo real
+        const info = document.getElementById("precisionInfo");
+        if (info) {
+          info.textContent = `±${precision} m`;
+        }
+      }
     },
     (err) => {
-      restaurarBoton();
-      let msg = typeof t === "function" ? t("error_gps_posicion") : "No se pudo obtener la señal de GPS.";
-      if (err.code === 1) { // PERMISSION_DENIED
-        msg = typeof t === "function" ? t("error_gps_permiso") : "No pudimos acceder a tu ubicación. Revisa los permisos.";
+      if (!formularioAbierto) {
+        ocultarFormularioPunto();
+        let msg = typeof t === "function" ? t("error_gps_posicion") : "No se pudo obtener la señal de GPS.";
+        if (err.code === 1) { // PERMISSION_DENIED
+          msg = typeof t === "function" ? t("error_gps_permiso") : "No pudimos acceder a tu ubicación. Revisa los permisos.";
+        }
+        alert(msg);
       }
-      alert(msg);
     },
     {
       enableHighAccuracy: true,
-      timeout: 12000,
+      timeout: 15000,
       maximumAge: 0
     }
   );
@@ -88,6 +114,8 @@ function mostrarFormularioPunto(pos) {
   const selectTipo = document.getElementById("puntoTipo");
 
   if (!form) return;
+
+  formularioAbierto = true;
 
   if (info) {
     info.textContent = `±${pos.precision} m`;
@@ -103,6 +131,12 @@ function mostrarFormularioPunto(pos) {
   }
 
   form.style.display = "flex";
+
+  // Al abrir el formulario: flyTo a esa posición con zoom 18 (map.invalidateSize() previo dentro de volarAPosicion)
+  if (typeof volarAPosicion === "function") {
+    volarAPosicion(pos.lat, pos.lng, 18);
+  }
+
   if (inputNombre) {
     inputNombre.focus();
   }
@@ -114,13 +148,25 @@ function ocultarFormularioPunto() {
   if (form) {
     form.style.display = "none";
   }
+  formularioAbierto = false;
   posicionPendiente = null;
+  detenerGpsWatch();
+  if (typeof limpiarGpsMapa === "function") {
+    limpiarGpsMapa();
+  }
+  restaurarBotonGuardar();
 }
 
 function guardarPuntoDesdeFormulario(e) {
   e.preventDefault();
   if (!posicionPendiente) {
     return;
+  }
+
+  // Detener watchPosition y limpiar marcador GPS al guardar
+  detenerGpsWatch();
+  if (typeof limpiarGpsMapa === "function") {
+    limpiarGpsMapa();
   }
 
   const inputNombre = document.getElementById("puntoNombre");
@@ -147,14 +193,24 @@ function guardarPuntoDesdeFormulario(e) {
   puntos.unshift(nuevo);
   setPuntos(puntos);
 
-  ocultarFormularioPunto();
+  const form = document.getElementById("formPunto");
+  if (form) {
+    form.style.display = "none";
+  }
+  formularioAbierto = false;
+  restaurarBotonGuardar();
+  posicionPendiente = null;
+
   renderPuntos();
 
+  // Actualizar marcadores pasando el ID nuevo para que muestre caída/rebote y ping de 2 segundos
   if (typeof actualizarMarcadoresMapa === "function") {
-    actualizarMarcadoresMapa(puntos);
+    actualizarMarcadoresMapa(puntos, nuevo.id);
   }
-  if (typeof centrarEnPunto === "function") {
-    centrarEnPunto(nuevo.lat, nuevo.lng);
+
+  // Centrar en el nuevo punto con flyTo zoom 18 (con map.invalidateSize() previo)
+  if (typeof volarAPosicion === "function") {
+    volarAPosicion(nuevo.lat, nuevo.lng, 18);
   }
 }
 
@@ -215,6 +271,16 @@ function renderPuntos() {
   }).join("");
 }
 
+function escapeHtml(texto) {
+  if (!texto) return "";
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function iniciarPuntos() {
   const btnGuardar = document.getElementById("btnGuardarLugar");
   if (btnGuardar) {
@@ -237,6 +303,17 @@ function iniciarPuntos() {
       const btnBorrar = e.target.closest(".btn-borrar-punto");
       if (btnBorrar && btnBorrar.dataset.id) {
         borrarPunto(btnBorrar.dataset.id);
+        return;
+      }
+      if (e.target.closest(".btn-llegar")) {
+        return;
+      }
+      const card = e.target.closest(".punto-card");
+      if (card && card.dataset.id) {
+        const p = getPuntos().find((item) => item.id === card.dataset.id);
+        if (p && typeof volarAPosicion === "function") {
+          volarAPosicion(p.lat, p.lng, 18);
+        }
       }
     });
   }
