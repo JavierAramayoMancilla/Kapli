@@ -292,6 +292,13 @@ function iniciarChat() {
     });
   }
 
+  const btnMicSm = document.getElementById("btnMicSm");
+  if (btnMicSm) {
+    btnMicSm.addEventListener("click", () => {
+      escuchar();
+    });
+  }
+
   if (btnDetenerVoz) {
     btnDetenerVoz.addEventListener("click", () => {
       detenerVoz();

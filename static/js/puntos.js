@@ -234,11 +234,17 @@ function renderPuntos() {
   if (!contenedor) return;
 
   const puntos = getPuntos();
+  const cntPuntos = document.getElementById("cntPuntos");
+  if (cntPuntos) {
+    const lang = window.idioma || "es";
+    cntPuntos.textContent = `${puntos.length} ${lang === "en" ? "saved" : "guardados"}`;
+  }
+
   if (!puntos.length) {
     const textoVacio = typeof t === "function"
       ? t("puntos_vacio")
       : "Aún no guardaste lugares. ¡Toca «Guardar este lugar» para registrar tu hospedaje o sitios favoritos!";
-    contenedor.innerHTML = `<p class="puntos-vacio" data-i18n="puntos_vacio">${textoVacio}</p>`;
+    contenedor.innerHTML = `<div class="empty puntos-vacio" data-i18n="puntos_vacio">${textoVacio}</div>`;
     return;
   }
 

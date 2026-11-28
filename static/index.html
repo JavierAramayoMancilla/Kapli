@@ -1,107 +1,116 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kapli - Tu Guía en Tarija</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kapli · Tarija</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="header-brand">
-      <img id="kapli-avatar" src="img/kapli_cerrada.png" alt="Kapli" width="36" height="36">
-      <span class="brand-name">Kapli</span>
-    </div>
-    <div class="badge" data-i18n="badge_turismo">🍇 Guía turística · Tarija, Bolivia</div>
-    <div class="header-actions">
-      <button id="btnIdioma" aria-label="Cambiar idioma">ES</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="chat" class="active">
-      <div class="stage" aria-label="Kapli guía animado">
-        <div class="sun"></div>
-        <div class="mount m1"></div>
-        <div class="mount m2"></div>
-        <div class="vines"></div>
-        <div class="ground"></div>
-        <div class="capy" id="capy" role="img" aria-label="Kapli capibara chapaco">
-          <img class="capy-img" src="img/capy-chapaco.png" alt="" width="900" height="972">
-          <img class="capy-mouth" src="img/capy-boca.png" alt="" aria-hidden="true">
-        </div>
-        <div class="speech" id="status" data-i18n="status_listo">¡Listo pues, che!</div>
+  <div class="app" id="app">
+    <header class="bar">
+      <div class="logo">🦫</div>
+      <div class="ttl">
+        <h1>Kapli</h1>
+        <small data-i18n="badge_turismo">🍇 Guía turística · Tarija, Bolivia</small>
       </div>
-
-      <div class="spots" aria-label="Preguntas sugeridas">
-        <button type="button" class="chip" data-i18n="chip_comer">🍲 ¿Dónde puedo comer algo típico?</button>
-        <button type="button" class="chip" data-i18n="chip_plan">📅 Plan de 1 día</button>
-        <button type="button" class="chip" data-i18n="chip_lugares">🏛️ ¿Qué lugares puedo visitar?</button>
-        <button type="button" class="chip" data-i18n="chip_hospedajes">🏨 Hospedajes económicos</button>
+      <div class="sp"></div>
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button id="btnIdioma" class="btn-lang" aria-pressed="true">ES</button>
       </div>
+      <button class="ic" id="theme" aria-label="Tema">🌙</button>
+    </header>
 
-      <div id="mensajes" class="mensajes" role="log" aria-live="polite"></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tChat" data-sec="chat" class="active" aria-selected="true">
+        💬 <span data-i18n="nav_chat">Chat</span>
+      </button>
+      <button role="tab" id="tPlaces" data-sec="lugares" aria-selected="false">
+        📍 <span data-i18n="nav_lugares">Mis lugares</span>
+      </button>
+    </nav>
 
-      <div class="chat-actions-bar">
-        <button type="button" id="btnDetenerVoz" class="btn-detener-voz" style="display:none;" data-i18n="btn_detener_voz">⏹️ Detener voz</button>
-      </div>
+    <main>
+      <!-- PESTAÑA 1: CHAT -->
+      <section id="chat" class="chat active">
+        <aside class="kapli" id="kp">
+          <div class="avatar" id="avatar">
+            <img id="kapli-avatar" src="img/kapli_cerrada.png" alt="Kapli" onerror="this.replaceWith('🦫')">
+          </div>
+          <div class="wave big" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="say" id="status" data-i18n="status_listo">¡Listo pues, che!</p>
+          <button class="mic" id="btnMic" type="button" aria-label="Micrófono">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="9" y="3" width="6" height="11" rx="3"/>
+              <path d="M5 11a7 7 0 0014 0M12 18v3"/>
+            </svg>
+          </button>
+          <p class="hint" id="micHint">Toca el micrófono para hablar</p>
+          <button type="button" id="btnDetenerVoz" class="btn-detener-voz" style="display:none;" data-i18n="btn_detener_voz">⏹️ Detener voz</button>
+        </aside>
 
-      <form id="formChat" class="chat-controls">
-        <input type="text" id="inputChat" placeholder="Pregúntale a Kapli..." data-i18n-ph="placeholder_chat" autocomplete="off">
-        <button type="button" id="btnMic" class="btn-icon" aria-label="Hablar por micrófono" title="Hablar">🎤</button>
-        <button type="submit" id="btnEnviar" class="btn-enviar" data-i18n="btn_enviar">Enviar</button>
-      </form>
-    </section>
+        <div class="panel">
+          <div class="log mensajes" id="mensajes" role="log" aria-live="polite"></div>
 
-    <section id="lugares">
-      <div class="lugares-header">
-        <button type="button" id="btnGuardarLugar" class="btn-principal" data-i18n="btn_guardar_lugar">📍 Guardar este lugar</button>
-      </div>
+          <div class="chips spots" id="chips" aria-label="Preguntas sugeridas">
+            <button type="button" class="chip" data-i18n="chip_comer">🍲 ¿Dónde puedo comer algo típico?</button>
+            <button type="button" class="chip" data-i18n="chip_plan">📅 Plan de 1 día</button>
+            <button type="button" class="chip" data-i18n="chip_lugares">🏛️ ¿Qué lugares puedo visitar?</button>
+            <button type="button" class="chip" data-i18n="chip_hospedajes">🏨 Hospedajes económicos</button>
+          </div>
 
-      <form id="formPunto" class="form-punto" style="display: none;" novalidate>
-        <div class="form-punto-header">
-          <h3 data-i18n="form_punto_titulo">Guardar este lugar</h3>
-          <span class="precision-badge" id="precisionInfo">±0 m</span>
+          <form id="formChat" class="in chat-controls">
+            <input type="text" id="inputChat" placeholder="Pregúntale a Kapli..." data-i18n-ph="placeholder_chat" autocomplete="off">
+            <button type="button" class="mic btn-icon" id="btnMicSm" aria-label="Micrófono">🎤</button>
+            <button type="submit" class="send btn-enviar" id="btnEnviar" data-i18n="btn_enviar">Enviar</button>
+          </form>
         </div>
-        <div class="campo">
-          <label for="puntoNombre" data-i18n="form_nombre_label">Nombre del lugar</label>
-          <input type="text" id="puntoNombre" placeholder="Ej. Mi Hotel, Peña La Cacharpaya..." data-i18n-ph="form_nombre_ph" autocomplete="off">
-        </div>
-        <div class="campo">
-          <label for="puntoTipo" data-i18n="form_tipo_label">Tipo de lugar</label>
-          <select id="puntoTipo">
-            <option value="hospedaje" data-i18n="form_tipo_hospedaje">🏨 Hospedaje</option>
-            <option value="turistico" data-i18n="form_tipo_turistico">🏞️ Turístico</option>
-            <option value="otro" data-i18n="form_tipo_otro">📌 Otro</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="puntoNota" data-i18n="form_nota_label">Nota o referencia</label>
-          <input type="text" id="puntoNota" placeholder="Ej. Portón verde, frente a la plaza..." data-i18n-ph="form_nota_ph" autocomplete="off">
-        </div>
-        <div class="form-acciones">
-          <button type="submit" id="btnGuardarPuntoSubmit" class="btn-guardar" data-i18n="btn_guardar">Guardar</button>
-          <button type="button" id="btnCancelarPunto" class="btn-cancelar" data-i18n="btn_cancelar">Cancelar</button>
-        </div>
-      </form>
+      </section>
 
-      <div id="map" class="map-container" aria-label="Mapa de Mis lugares"></div>
-      <div id="listaPuntos" class="lista-puntos"></div>
-    </section>
-  </main>
+      <!-- PESTAÑA 2: MIS LUGARES (exclusiva para ubicación) -->
+      <section id="lugares" class="seccion-lugares">
+        <div class="lugares-header">
+          <button type="button" id="btnGuardarLugar" class="btn-principal" data-i18n="btn_guardar_lugar">📍 Guardar este lugar</button>
+        </div>
 
-  <footer>
-    <span data-i18n="footer">Hecho con cariño chapaco · Kapli tu guía en Tarija</span>
-  </footer>
+        <form id="formPunto" class="form-punto" style="display: none;" novalidate>
+          <div class="form-punto-header">
+            <h3 data-i18n="form_punto_titulo">Guardar este lugar</h3>
+            <span class="precision-badge" id="precisionInfo">±0 m</span>
+          </div>
+          <div class="campo">
+            <label for="puntoNombre" data-i18n="form_nombre_label">Nombre del lugar</label>
+            <input type="text" id="puntoNombre" placeholder="Ej. Mi Hotel, Peña La Cacharpaya..." data-i18n-ph="form_nombre_ph" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="puntoTipo" data-i18n="form_tipo_label">Tipo de lugar</label>
+            <select id="puntoTipo">
+              <option value="hospedaje" data-i18n="form_tipo_hospedaje">🏨 Hospedaje</option>
+              <option value="turistico" data-i18n="form_tipo_turistico">🏞️ Turístico</option>
+              <option value="otro" data-i18n="form_tipo_otro">📌 Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="puntoNota" data-i18n="form_nota_label">Nota o referencia</label>
+            <input type="text" id="puntoNota" placeholder="Ej. Portón verde, frente a la plaza..." data-i18n-ph="form_nota_ph" autocomplete="off">
+          </div>
+          <div class="form-acciones">
+            <button type="submit" id="btnGuardarPuntoSubmit" class="btn-guardar" data-i18n="btn_guardar">Guardar</button>
+            <button type="button" id="btnCancelarPunto" class="btn-cancelar" data-i18n="btn_cancelar">Cancelar</button>
+          </div>
+        </form>
 
-  <nav>
-    <button data-sec="chat" class="active" title="Chat">💬 <span data-i18n="nav_chat">Chat</span></button>
-    <button data-sec="lugares" title="Mis lugares">📍 <span data-i18n="nav_lugares">Mis lugares</span></button>
-  </nav>
+        <div id="map" class="map-container" aria-label="Mapa de Mis lugares"></div>
+        <div id="listaPuntos" class="lista-puntos"></div>
+      </section>
+    </main>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="js/core.js"></script>
