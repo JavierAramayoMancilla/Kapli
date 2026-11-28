@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capi, tu guía en Tarija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="badge">🍇 Guía turística · Tarija, Bolivia</div>
+      <h1>Capi, tu guía chapaco</h1>
+      <p class="subtitle">¡Tranquilo nomás, che! Yo te llevo por la Ruta del Vino y más.</p>
+    </header>
+
+    <section class="stage" aria-label="Capibara guía animado">
+      <div class="sun"></div><div class="mount m1"></div><div class="mount m2"></div><div class="vines"></div><div class="ground"></div>
+      <div class="capy" id="capy" role="img" aria-label="Capibara chapaco con sombrero negro, poncho rojo con franjas negras y flecos, pañuelo rojo y camisa bordada">
+        <img class="capy-img" src="capy-chapaco.png" alt="" width="900" height="972">
+        <img class="capy-mouth" src="capy-boca.png" alt="" aria-hidden="true">
+      </div>
+      <div class="speech" id="status">¡Listo pues, che!</div>
+    </section>
+
+    <section class="spots" aria-label="Lugares para visitar">
+      <button class="chip" data-text="Bienvenido a Tarija, la Ciudad de la Eterna Primavera. Yo soy Capi, tu guía chapaco.">🌸 Bienvenida</button>
+      <button class="chip" data-text="Visitá la Ruta del Vino en el Valle de la Concepción, con las bodegas de altura más lindas de Bolivia.">🍷 Ruta del Vino</button>
+      <button class="chip" data-text="En la Plaza Luis de Fuentes se respira la tranquilidad chapaca. No dejes de sacarte una foto.">🏛️ Plaza Luis de Fuentes</button>
+      <button class="chip" data-text="San Lorenzo conserva la casa de Eustaquio Méndez, el Moto, héroe de nuestra independencia.">🐎 San Lorenzo</button>
+      <button class="chip" data-text="El Cañón del Guadalquivir te regala paisajes de película, con formaciones rojizas y mucho cielo.">🏞️ Cañón del Guadalquivir</button>
+    </section>
+
+    <section class="controls">
+      <label for="text">¿Qué querés que diga?</label>
+      <textarea id="text" rows="3" placeholder="Escribí algo para Capi..."></textarea>
+      <button id="speakBtn">🔊 Hacer hablar</button>
+      <p id="message" role="status"></p>
+    </section>
+    <footer>Hecho con cariño chapaco · SVG, CSS, JavaScript y ElevenLabs.</footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        document.getElementById('text').value = c.dataset.text;
+        document.getElementById('speakBtn').click();
+      });
+    });
+  </script>
+</body>
+</html>

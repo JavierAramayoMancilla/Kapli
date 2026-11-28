@@ -4,28 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kapli - Tu Guía en Tarija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="header-brand">
-      <img id="kapli" src="img/kapli_cerrada.png" alt="Kapli" width="40" height="40">
+      <img id="kapli-avatar" src="img/kapli_cerrada.png" alt="Kapli" width="36" height="36">
       <span class="brand-name">Kapli</span>
     </div>
+    <div class="badge" data-i18n="badge_turismo">🍇 Guía turística · Tarija, Bolivia</div>
     <div class="header-actions">
       <button id="btnIdioma" aria-label="Cambiar idioma">ES</button>
     </div>
   </header>
 
   <main>
-    <section id="chat" class="active"></section>
-    <section id="lugares"></section>
+    <section id="chat" class="active">
+      <div class="stage" aria-label="Kapli guía animado">
+        <div class="sun"></div>
+        <div class="mount m1"></div>
+        <div class="mount m2"></div>
+        <div class="vines"></div>
+        <div class="ground"></div>
+        <div class="capy" id="capy" role="img" aria-label="Kapli capibara chapaco">
+          <img class="capy-img" src="img/capy-chapaco.png" alt="" width="900" height="972">
+          <img class="capy-mouth" src="img/capy-boca.png" alt="" aria-hidden="true">
+        </div>
+        <div class="speech" id="status" data-i18n="status_listo">¡Listo pues, che!</div>
+      </div>
+
+      <div class="spots" aria-label="Preguntas sugeridas">
+        <button class="chip" data-i18n="chip_comer" data-text="¿Dónde puedo comer algo típico?">🍲 Comida típica</button>
+        <button class="chip" data-i18n="chip_vino" data-text="¿Cómo visito la Ruta del Vino?">🍷 Ruta del Vino</button>
+        <button class="chip" data-i18n="chip_hospedaje" data-text="Recomiéndame un hospedaje céntrico">🏨 Hospedaje</button>
+        <button class="chip" data-i18n="chip_lugares" data-text="¿Qué lugares turísticos puedo visitar hoy?">🏛️ Lugares turísticos</button>
+      </div>
+
+      <div id="mensajes" class="mensajes" role="log" aria-live="polite"></div>
+
+      <form id="formChat" class="chat-controls" onsubmit="return false;">
+        <input type="text" id="inputChat" placeholder="Pregúntale a Kapli..." data-i18n-ph="placeholder_chat" autocomplete="off">
+        <button type="button" id="btnMic" class="btn-icon" aria-label="Hablar por micrófono" title="Hablar">🎤</button>
+        <button type="submit" id="btnEnviar" class="btn-enviar" data-i18n="btn_enviar">Enviar</button>
+      </form>
+    </section>
+
+    <section id="lugares">
+      <div class="lugares-header">
+        <button id="btnGuardarLugar" class="btn-principal" data-i18n="btn_guardar_lugar">📍 Guardar este lugar</button>
+      </div>
+      <div id="map" class="map-container" aria-label="Mapa de Mis lugares"></div>
+      <div id="listaPuntos" class="lista-puntos"></div>
+    </section>
   </main>
 
+  <footer>
+    <span data-i18n="footer">Hecho con cariño chapaco · Kapli tu guía en Tarija</span>
+  </footer>
+
   <nav>
-    <button data-sec="chat" class="active" title="Chat">💬 Chat</button>
-    <button data-sec="lugares" title="Mis lugares">📍 Mis lugares</button>
+    <button data-sec="chat" class="active" title="Chat">💬 <span data-i18n="nav_chat">Chat</span></button>
+    <button data-sec="lugares" title="Mis lugares">📍 <span data-i18n="nav_lugares">Mis lugares</span></button>
   </nav>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

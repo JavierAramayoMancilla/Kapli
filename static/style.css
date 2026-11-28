@@ -1,14 +1,18 @@
 :root {
-  --bg: #fff8ee;
-  --fg: #2b2118;
-  --card: #ffffff;
-  --accent: #c0392b;
-  --accent-hover: #a93226;
-  --border: #e0d5c1;
-  --nav-bg: #fffbf5;
-  --nav-active: #c0392b;
-  --header-bg: #fff8ee;
-  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --wine: #7d1a2a;
+  --terra: #a65b36;
+  --cream: #fff8ed;
+  --sand: #f4ead9;
+  --ink: #3c2d24;
+  --muted: #82634c;
+  --border: #e3c9a6;
+  --card: #fffaf2;
+  --bg: radial-gradient(circle at 50% -10%, #fff6e4, var(--sand) 60%);
+  --nav-bg: #fffaf2;
+  --nav-active: #7d1a2a;
+  --header-bg: #fffaf2;
+  --font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
 }
 
 * {
@@ -19,7 +23,7 @@
 
 body {
   background: var(--bg);
-  color: var(--fg);
+  color: var(--ink);
   font-family: var(--font-family);
   min-height: 100vh;
   display: flex;
@@ -32,12 +36,13 @@ header {
   top: 0;
   z-index: 100;
   background: var(--header-bg);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 16px;
   height: 56px;
+  box-shadow: 0 2px 10px rgba(90, 58, 32, 0.05);
 }
 
 .header-brand {
@@ -46,17 +51,39 @@ header {
   gap: 8px;
 }
 
-#kapli {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
+#kapli-avatar {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
   border-radius: 50%;
-  background: var(--border);
+  border: 1.5px solid var(--border);
+  background: var(--cream);
 }
 
 .brand-name {
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--wine);
+  letter-spacing: -0.3px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--wine);
+  color: #fbe9cf;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(125, 26, 42, 0.2);
+}
+
+@media (max-width: 480px) {
+  .badge {
+    display: none;
+  }
 }
 
 .header-actions {
@@ -66,21 +93,31 @@ header {
 }
 
 header button {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--fg);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  color: var(--wine);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 800;
   cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+header button:hover {
+  background: var(--wine);
+  color: #fff;
 }
 
 main {
   flex: 1;
-  padding: 16px;
-  padding-bottom: 72px; /* espacio para nav inferior */
+  padding: 14px 16px;
+  padding-bottom: 76px;
   overflow-y: auto;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 section {
@@ -91,52 +128,392 @@ section.active {
   display: block;
 }
 
-#map {
-  width: 100%;
-  height: calc(100vh - 144px);
-  border-radius: 12px;
+/* Escenario del Capibara */
+.stage {
+  height: 240px;
+  margin: 0 auto 14px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(#8ec9e6 0%, #f9e3b4 58%, #f6d9a0 70%);
+  border: 3px solid #fffaf2;
+  box-shadow: 0 10px 25px rgba(90, 58, 32, 0.15);
 }
 
+.sun {
+  position: absolute;
+  right: 28px;
+  top: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(#fff3c4, #f7c95c);
+  box-shadow: 0 0 28px 10px rgba(251, 227, 160, 0.6);
+}
+
+.mount {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 50px;
+}
+
+.m1 {
+  height: 90px;
+  background: linear-gradient(#a98b86, #c9a58d);
+  clip-path: polygon(0 100%, 0 60%, 12% 35%, 22% 52%, 36% 18%, 50% 48%, 64% 25%, 78% 50%, 90% 30%, 100% 55%, 100% 100%);
+  opacity: 0.75;
+}
+
+.m2 {
+  height: 60px;
+  background: linear-gradient(#8a7d5c, #a39366);
+  clip-path: polygon(0 100%, 0 55%, 18% 30%, 34% 58%, 52% 22%, 70% 55%, 86% 35%, 100% 60%, 100% 100%);
+}
+
+.vines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 65px;
+  background: repeating-linear-gradient(100deg, #6f9a4a 0 6px, #5c8640 6px 9px, #84ad5b 9px 18px);
+  clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: linear-gradient(#8a6a45, #6b4f33);
+}
+
+.capy {
+  position: relative;
+  z-index: 1;
+  height: 220px;
+  aspect-ratio: 900 / 972;
+  margin-bottom: -6px;
+  transform-origin: 50% 100%;
+  animation: breathe 4s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 6px 6px rgba(58, 42, 26, 0.3));
+}
+
+.capy-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.capy-mouth {
+  position: absolute;
+  left: 52.196%;
+  top: 39.908%;
+  width: 15.327%;
+  height: 9.977%;
+  opacity: 0;
+  transform-origin: 50% 35%;
+  transform: scaleY(0.15);
+  pointer-events: none;
+}
+
+.speech {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  top: 14px;
+  max-width: 52%;
+  text-align: left;
+  background: var(--cream);
+  border: 2px solid #d8b78e;
+  border-radius: 16px 16px 16px 4px;
+  padding: 7px 12px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(77, 52, 32, 0.18);
+}
+
+/* Animaciones del Capibara */
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.004, 1.012); }
+}
+
+body.talking .capy {
+  animation: talkbounce 0.5s ease-in-out infinite alternate;
+}
+
+body.talking .capy-mouth {
+  opacity: 1;
+  animation: mouth 0.26s ease-in-out infinite alternate;
+}
+
+body.listening .capy {
+  animation: listen 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes mouth {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes talkbounce {
+  from { transform: translateY(0) rotate(0); }
+  to { transform: translateY(-3px) rotate(-0.5deg); }
+}
+
+@keyframes listen {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1.2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+
+/* Preguntas sugeridas (chips) */
+.spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  justify-content: flex-start;
+}
+
+.chip {
+  all: unset;
+  cursor: pointer;
+  background: #fff;
+  color: var(--wine);
+  border: 2px solid var(--border);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+  box-shadow: 0 2px 6px rgba(90, 58, 32, 0.05);
+}
+
+.chip:hover {
+  background: var(--wine);
+  color: #fff;
+  border-color: var(--wine);
+  transform: translateY(-2px);
+}
+
+.chip:focus-visible {
+  outline: 3px solid #e7c38b;
+  outline-offset: 2px;
+}
+
+/* Mensajes de Chat */
+.mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+  min-height: 80px;
+}
+
+.mensaje {
+  max-width: 85%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.mensaje.user {
+  align-self: flex-end;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 2px 8px rgba(125, 26, 42, 0.25);
+}
+
+.mensaje.kapli {
+  align-self: flex-start;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 2px 6px rgba(60, 45, 36, 0.08);
+}
+
+/* Controles de Entrada de Chat */
+.chat-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--cream);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 8px 6px 14px;
+  margin-top: 10px;
+  box-shadow: 0 4px 14px rgba(90, 58, 32, 0.08);
+}
+
+.chat-controls input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.chat-controls input::placeholder {
+  color: var(--muted);
+}
+
+.btn-icon {
+  all: unset;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: var(--wine);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-icon:hover {
+  background: var(--sand);
+  transform: scale(1.06);
+}
+
+.btn-enviar {
+  all: unset;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--terra), var(--wine));
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: transform 0.15s, filter 0.15s;
+  box-shadow: 0 4px 10px rgba(125, 26, 42, 0.3);
+}
+
+.btn-enviar:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Vista Mis Lugares */
+.lugares-header {
+  margin-bottom: 14px;
+}
+
+.btn-principal {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--terra), var(--wine));
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 16px rgba(125, 26, 42, 0.3);
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-principal:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+#map {
+  width: 100%;
+  height: 280px;
+  border-radius: 20px;
+  border: 3px solid #fffaf2;
+  box-shadow: 0 8px 20px rgba(90, 58, 32, 0.12);
+  margin-bottom: 16px;
+}
+
+.lista-puntos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tarjetas reutilizables */
+.card {
+  background: var(--cream);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(90, 58, 32, 0.08);
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  color: var(--wine);
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 12px 16px 76px;
+}
+
+/* Navegación Inferior */
 nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 56px;
+  height: 60px;
   background: var(--nav-bg);
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--border);
   display: flex;
   justify-content: space-around;
   align-items: center;
   z-index: 1000;
+  box-shadow: 0 -4px 16px rgba(90, 58, 32, 0.06);
 }
 
 nav button {
   background: none;
   border: none;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 8px 20px;
+  border-radius: 99px;
   cursor: pointer;
-  color: var(--fg);
-  opacity: 0.7;
+  color: var(--muted);
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: opacity 0.2s, color 0.2s;
+  transition: color 0.15s, background 0.15s, transform 0.15s;
 }
 
 nav button:hover,
 nav button.active {
-  opacity: 1;
-  color: var(--nav-active);
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 12px;
+  color: #fff;
+  background: var(--wine);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(125, 26, 42, 0.25);
 }
