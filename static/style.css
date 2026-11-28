@@ -249,6 +249,10 @@ body.talking .capy {
   animation: talkbounce 0.5s ease-in-out infinite alternate;
 }
 
+body.talking #kapli-avatar {
+  animation: talkbounce 0.5s ease-in-out infinite alternate;
+}
+
 body.talking .capy-mouth {
   opacity: 1;
   animation: mouth 0.26s ease-in-out infinite alternate;

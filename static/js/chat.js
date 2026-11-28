@@ -1,7 +1,16 @@
 // chat.js — Lógica de chat, reconocimiento de voz (STT), síntesis de voz (TTS) y animación de Kapli
 
+// Precargar imágenes de Kapli para animación suave
+const imgKapliCerrada = new Image();
+imgKapliCerrada.src = "img/kapli_cerrada.png";
+const imgKapliAbierta = new Image();
+imgKapliAbierta.src = "img/kapli_abierta.png";
+
 let activeRecognition = null;
 let sttFallbackIntento = false;
+let timerBoca = null;
+let bocaAbierta = false;
+let frasesEnCola = 0;
 
 function setStatus(estado) {
   const statusEl = document.getElementById("status");
@@ -70,13 +79,39 @@ function extraerFrasesCortas(texto) {
   return texto;
 }
 
+function animarBoca(on) {
+  if (timerBoca) {
+    clearInterval(timerBoca);
+    timerBoca = null;
+  }
+  const imgAvatar = document.getElementById("kapli-avatar");
+  if (!on) {
+    document.body.classList.remove("talking");
+    bocaAbierta = false;
+    if (imgAvatar) imgAvatar.src = "img/kapli_cerrada.png";
+    const btnDetener = document.getElementById("btnDetenerVoz");
+    if (btnDetener) btnDetener.style.display = "none";
+    return;
+  }
+
+  document.body.classList.add("talking");
+  const btnDetener = document.getElementById("btnDetenerVoz");
+  if (btnDetener) btnDetener.style.display = "inline-flex";
+
+  timerBoca = setInterval(() => {
+    bocaAbierta = !bocaAbierta;
+    if (imgAvatar) {
+      imgAvatar.src = bocaAbierta ? "img/kapli_abierta.png" : "img/kapli_cerrada.png";
+    }
+  }, 180);
+}
+
 function detenerVoz() {
+  frasesEnCola = 0;
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
-  document.body.classList.remove("talking");
-  const btnDetener = document.getElementById("btnDetenerVoz");
-  if (btnDetener) btnDetener.style.display = "none";
+  animarBoca(false);
 }
 
 function hablar(texto) {
@@ -85,34 +120,39 @@ function hablar(texto) {
   detenerVoz();
 
   const textoLectura = extraerFrasesCortas(texto);
-  const utter = new SpeechSynthesisUtterance(textoLectura);
   const lang = window.idioma || "es";
-  utter.lang = lang === "en" ? "en-US" : "es-BO";
-
   const voces = window.speechSynthesis.getVoices();
   const prefijo = lang === "en" ? "en" : "es";
   const voz = voces.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefijo));
-  if (voz) utter.voice = voz;
 
-  utter.onstart = () => {
-    document.body.classList.add("talking");
-    const btnDetener = document.getElementById("btnDetenerVoz");
-    if (btnDetener) btnDetener.style.display = "inline-flex";
-  };
+  const frases = (textoLectura.match(/[^.!?]+[.!?]+|\S[^.!?]*/g) || [textoLectura])
+    .map((f) => f.trim())
+    .filter(Boolean);
 
-  utter.onend = () => {
-    document.body.classList.remove("talking");
-    const btnDetener = document.getElementById("btnDetenerVoz");
-    if (btnDetener) btnDetener.style.display = "none";
-  };
+  frasesEnCola = frases.length;
+  animarBoca(true);
 
-  utter.onerror = () => {
-    document.body.classList.remove("talking");
-    const btnDetener = document.getElementById("btnDetenerVoz");
-    if (btnDetener) btnDetener.style.display = "none";
-  };
+  frases.forEach((frase) => {
+    const utter = new SpeechSynthesisUtterance(frase);
+    utter.lang = lang === "en" ? "en-US" : "es-BO";
+    if (voz) utter.voice = voz;
 
-  window.speechSynthesis.speak(utter);
+    utter.onend = () => {
+      frasesEnCola = Math.max(0, frasesEnCola - 1);
+      if (frasesEnCola === 0 && !window.speechSynthesis.pending) {
+        animarBoca(false);
+      }
+    };
+
+    utter.onerror = () => {
+      frasesEnCola = Math.max(0, frasesEnCola - 1);
+      if (frasesEnCola === 0) {
+        animarBoca(false);
+      }
+    };
+
+    window.speechSynthesis.speak(utter);
+  });
 }
 
 async function enviar(texto) {
